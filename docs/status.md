@@ -16,8 +16,9 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
   ([odx/runs.md](odx/runs.md) → "Linux port").
 - **RGB geometry is good.** 60/60 cameras, one model, normalised reprojection
   error 0.109. Absolute accuracy has never been checked against ground points.
-- **MS sits on the RGB to about 6 cm in the ODX ortho, as measured in
-  September.** The measurement itself is now in doubt (open risk 1).
+- **MS sits on the RGB to 2.0–2.7 cm (median) in the ODX ortho**, 4–8 cm at p95
+  (2026-12-21, run `combined_prewarp_60_mapfix`). The earlier 6 cm was a bug in our
+  prewarp, now fixed ([odx/band-alignment.md](odx/band-alignment.md)).
 - **One fixed transform maps Green onto RGB** to a median 0.54 px (0.7 cm) at
   the frame centre and 2.1 px at worst, over all 53 nadir captures ([pipeline/band-geometry.md](pipeline/band-geometry.md)).
 - **All four bands fit within one MS pixel at p95 on the test block** with one
@@ -43,8 +44,8 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 ## Next actions
 
 1. Accept the 5.7 cm DSM offset from Phase 1, or change the gate (user).
-2. Phase 2, tasks 2.1 and 2.2: test the alignment metric against
-   known shifts, then run it on the two ODX orthos.
+2. Phase 2, task 2.5: build 3D MS poses, then Phase 3 on COLMAP's cameras and
+   surface.
 3. Agree the gates in the roadmap (user).
 
 ## Decisions
@@ -66,13 +67,14 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 - **2026-09-23: ECC stays the default for the ODX prewarp.** Feature matching
   was more robust per capture but no better on the ODX ortho
   ([odx/band-alignment.md](odx/band-alignment.md)). The custom pipeline is
-  expected to replace both with a fixed transform.
+  expected to replace both with a fixed transform. The comparison behind this had the prewarp
+  bug in both methods and hasn't been repeated.
 
 ## Open risks
 
-1. **The ortho alignment metric may miss large errors.** RedEdge scored like
-   the other bands even though ECC failed on 7 of 12 captures in a sweep. Until
-   roadmap 2.1 is done, don't quote the 6 cm figure as a limit.
+1. **The reference run's MS bands have the prewarp bug.** Compare RGB, poses and
+   surface with `combined_prewarp_60_full`, but MS maps with
+   `combined_prewarp_60_mapfix`.
 2. **Bands move against each other between flights**, by up to 3.8 MS px at the
    centre, cause unknown. Each flight needs its own fit. NIR has the fewest direct
    matches to RGB and matters most for the index.

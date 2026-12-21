@@ -48,8 +48,8 @@ dome or tilt; any larger difference explained.
 
 | # | Task | Status |
 |---|---|---|
-| 2.1 | Validate `tools/measure_align.py` (recovered, never tested), or replace it: shift a band by known amounts from 0.5 to 60 px and check it reports them | todo |
-| 2.2 | Run it on both ODX orthos on office, to settle the "6 cm floor" | todo |
+| 2.1 | Validate `tools/measure_align.py` (recovered, never tested), or replace it: shift a band by known amounts from 0.5 to 60 px and check it reports them | done (2026-12-21): rewritten and validated |
+| 2.2 | Run it on both ODX orthos on office, to settle the "6 cm floor" | done (2026-12-21): real, a prewarp bug. Fixed, now 2.0–2.7 cm ([odx/band-alignment.md](odx/band-alignment.md)) |
 | 2.3 | Fixed Green → RGB transform | done (Green only, 2026-12-21, [pipeline/band-geometry.md](pipeline/band-geometry.md)) |
 | 2.4 | Fixed transforms for Red, RedEdge and NIR, tied through Green. Compare with DJI's `CalibratedHMatrix` | done (2026-12-21, four flights): works per flight, not across flights |
 | 2.5 | Turn the transforms into rig poses, and test whether a speed × exposure-gap correction helps | correction tested 2026-12-21: it helps, with a 55 ms gap. Rig poses todo, and needed for anything tall |

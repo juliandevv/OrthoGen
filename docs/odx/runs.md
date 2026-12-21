@@ -125,9 +125,9 @@ Disk: A 23 GB, B 27 GB (ortho 2.2 / 2.5 GB, B's DSM 0.2 GB at 1.3 cm, LAZ 73 MB)
   cameras to their RTK positions harder; reproj is unchanged (0.109), so geometry isn't strained,
   but the residual is now below RTK precision (~1–2 cm) and measures the prior (cf. the
   run #1/#3 caveat above). Independent check needs GCPs/checkpoints.
-- **Band co-registration not yet measured** — `measure_align.py` was not carried over from
-  Windows; to be rewritten (`tools/measure_align.py`) and run on both orthos to see whether
-  B's dense 2.5D surface lowers the ~5.7 cm floor.
+- **Band co-registration, measured 2026-12-21:** about 6 cm in both runs, so the dense surface
+  didn't lower it. The cause was a prewarp bug; with it fixed the same run gives 2.0–2.7 cm
+  ([band-alignment.md](band-alignment.md) → "The 6 cm offset: cause and fix").
 
 
 ## Notes on runs 1–3

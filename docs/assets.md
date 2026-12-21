@@ -69,6 +69,8 @@ its settings.
 | `combined_prewarp_60_full` | 27 GB | **The reference.** ODX 3.8.4, dense cloud, DSM. Keep it |
 | `combined_prewarp_60_linux` | 23 GB | Same images with the older fast settings, sparse surface, no DSM |
 | `colmap_60` | 20 GB | Phase 1: COLMAP solves (`sparse/`), dense stereo and DSMs (`dsm/`). Main solve `sparse/inc_enu_pp/0`, in a local east-north-up frame. No `orthogen_run.json`; settings are in `scripts/` and `logs/` ([colmap-vs-odx.md](pipeline/colmap-vs-odx.md)) |
+| `combined_prewarp_60_mapfix` | 27 GB | The reference's settings with the prewarp bug fixed. Use it for MS comparisons |
+| `metric_60`, `mapfix_src` | small | Ortho metric validation, and the code copy the fixed run used |
 | `band_60` | 1.7 GB | Phase 2: band matches on four flights, and COLMAP solves of a second flight with Green as a free camera (`site2/sparse/rig/0`) |
 | `audit_60` | 6.1 GB | Audit of Phase 1: scripts, logs and extra solves |
 | `smoke_linux_10` | 3.3 GB | 10-capture smoke test |

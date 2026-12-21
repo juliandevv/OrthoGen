@@ -6,16 +6,44 @@ How the MS bands were placed on the RGB for the ODX path, and what was measured
 - **"The homography varies per capture" is wrong for nadir frames** (measured
   2026-12-21, Green band): one fixed homography fits all 53 nadir captures.
   See [band-geometry.md](../pipeline/band-geometry.md).
-- **The "~6 cm ortho floor" is unproven.** A failed ECC falls back to the
-  factory matrix, about 54 px (70 cm) off. RedEdge failed on 7 of 12 captures
-  in the sweep, yet its ortho scored 5.7 cm like every other band. The sweep
-  and the real run used different working resolutions, so either ECC failed
-  less often in the real run or the metric misses gross errors. It has to be
-  checked with a known injected shift
-  ([roadmap.md](../roadmap.md) → "Phase 2: band geometry").
-- The metric script is `tools/measure_align.py`, recovered from the September
-  session. It drops tiles that correlate poorly, which could hide exactly the
-  badly misaligned ones.
+- **The "~6 cm ortho floor" was a bug in our prewarp**, found and fixed
+  2026-12-21 (next section). It wasn't MS optics or ODX's blending.
+- **ECC didn't fail in the real runs.** No Red, Green or RedEdge capture was more
+  than 5 px off, and 2 NIR captures only just, because of the bug. The runs used
+  `work_px=900`. At 1600, the default in `rig.py`, RedEdge fails on 39 of 60
+  captures and Green on 17. That probably explains the 7 of 12 below; the sweep's
+  setting wasn't recorded.
+- **The feature-against-ECC comparison ran with the bug in both**, so its result
+  isn't reliable. It hasn't been repeated.
+
+## The 6 cm offset: cause and fix
+
+`_redistort_map` in `orthogen/prewarp.py` worked out every 8th pixel and enlarged
+the result with `cv2.resize`, which assumes different pixel positions. Every MS
+image was written about 3.5 px off in x and −3.4 to +0.4 px down the image. The
+offset turns with the flight direction, so it mostly cancels in a map-wide average.
+
+**Measured 2026-12-21**, all 60 captures, 1235 to 1308 tiles per band, ODX 3.8.4
+with the same settings. Distance of each band from RGB in the ortho:
+
+| Run | | Red | Green | RedEdge | NIR |
+|---|---|---|---|---|---|
+| `combined_prewarp_60_full` (bug) | median | 5.9 cm | 6.0 cm | 5.9 cm | 5.9 cm |
+| | p95 | 12.1 cm | 12.5 cm | 12.1 cm | 10.4 cm |
+| `combined_prewarp_60_mapfix` (fixed) | median | 2.0 cm | 2.0 cm | 2.3 cm | 2.7 cm |
+| | p95 | 4.0 cm | 4.8 cm | 7.9 cm | 7.3 cm |
+
+7 to 11 % of tiles in the fixed run could not be measured. Per capture, before ODX,
+the fix takes the median error from about 4 px to 0.9 px (Red, Green), 1.3 px
+(RedEdge) and 1.8 px (NIR). All earlier `--prewarp` runs have the bug. RGB, poses
+and surface don't use this code.
+
+**The metric** is `tools/measure_align.py`, rewritten and tested with known shifts
+of 0 to 100 px: bias 0.02 px or less, and at most 0.5 % of accepted tiles wrong by
+more than 3 px. It counts the tiles it can't measure. The September version was
+right about sizes, but its median hid local failures. **Read p90 or p95 and the
+unmeasured share, not only the median.** Scripts and results:
+[analysis/ortho-metric](../../analysis/ortho-metric/validate.py).
 
 ## Architecture B — RGB↔MS band placement (run 5 + custom pre-warp)
 

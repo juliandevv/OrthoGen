@@ -39,8 +39,8 @@ def _redistort_map(refined_H, rgb_intr, ms_intr, rw, rh, step: int = 8):
     Computed on a coarse grid (the field is smooth) and upsampled to full RGB res.
     ``refined_H`` maps undist-MS -> undist-RGB.
     """
-    xs = np.arange(0, rw, step, dtype=np.float64)
-    ys = np.arange(0, rh, step, dtype=np.float64)
+    xs = np.arange(0, rw + step, step, dtype=np.float64)      # one node past the edge, so none is extrapolated
+    ys = np.arange(0, rh + step, step, dtype=np.float64)
     gx, gy = np.meshgrid(xs, ys)
     pts = np.stack([gx.ravel(), gy.ravel()], 1).reshape(-1, 1, 2)
     # raw-RGB -> undistorted-RGB
@@ -56,9 +56,11 @@ def _redistort_map(refined_H, rgb_intr, ms_intr, rw, rh, step: int = 8):
     objp = np.stack([xn, yn, np.ones_like(xn)], 1).reshape(-1, 1, 3)
     img, _ = cv2.projectPoints(objp, np.zeros(3), np.zeros(3), ms_intr.K, ms_intr.dist)
     img = img.reshape(gx.shape[0], gx.shape[1], 2).astype(np.float32)
-    mapx = cv2.resize(img[:, :, 0], (rw, rh), interpolation=cv2.INTER_LINEAR)
-    mapy = cv2.resize(img[:, :, 1], (rw, rh), interpolation=cv2.INTER_LINEAR)
-    return mapx, mapy
+    # Coarse node i sits at output pixel i*step. cv2.resize assumes other node positions and
+    # shifted every carrier by about (3.5, 1.5) px (found 2026-12-21, analysis/ortho-metric/).
+    fx, fy = np.meshgrid(np.arange(rw, dtype=np.float32) / step, np.arange(rh, dtype=np.float32) / step)
+    full = cv2.remap(img, fx, fy, cv2.INTER_LINEAR)
+    return full[:, :, 0], full[:, :, 1]
 
 
 def warp_bands(capture, work_px: int = 900, frame: str = "raw", align: str = "ecc"):

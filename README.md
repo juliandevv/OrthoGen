@@ -40,12 +40,13 @@ imagery, runs, access).
 
 | Path | Contents |
 |---|---|
-| [analysis/band-geometry/](analysis/band-geometry/fixed_offset.py) | `fixed_offset.py`: fits MS_G→RGB per capture and tests one fixed homography; results in `fixed_offset.json` |
+| [analysis/band-geometry/](analysis/band-geometry/band_strategies.py) | Phase 2: band matches, fixed transforms, exposure gap, and a second flight in COLMAP, run on office in `work/band_60/`; results in `results/`. `fixed_offset.py` is the first, Green-only test |
+| [analysis/ortho-metric/](analysis/ortho-metric/validate.py) | Tests of `tools/measure_align.py` with known shifts, and the trace of the 6 cm offset to the prewarp; results in `results/` |
 | [analysis/colmap-vs-odx/](analysis/colmap-vs-odx/common.py) | Phase 1 scripts, run on office in `work/colmap_60/`: solves (`01_` to `05_*.sh`), comparisons with ODX, independent bundle adjustment; results in `results/` |
 | `orthogen/`, `orthogen.sh`, `orthogen.bat` | The ODX harness ([harness.md](docs/odx/harness.md)) |
 | `tools/container.sh`, `tools/inspect.sh`, `tools/inspect.bat` | Run a project script, or the cross-band inspection tool, on the ODX Python |
 | `tools/sample_resources.sh` | Log a container's CPU, memory and GPU use |
-| `tools/measure_align.py` | Band alignment on an ortho by tiled phase correlation. **Not validated yet** ([roadmap.md](docs/roadmap.md), task 2.1) |
+| `tools/measure_align.py` | Band alignment on an ortho, tile by tile. Validated 2026-12-21 ([band-alignment.md](docs/odx/band-alignment.md)) |
 | `tools/downsample_ms_ortho.py` | Resample an ortho's MS bands to their native GSD |
 | [tools/docs-check/](tools/docs-check/check_docs.py) | `check_docs.py`: broken links, `→ "Section"` references, docs and tools missing from this README. Run after editing docs |
 

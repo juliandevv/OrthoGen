@@ -1,0 +1,50 @@
+{
+ "Red": {
+  "tiles": 1115,
+  "ortho_median_px": 4.64,
+  "predicted_median_px": 4.39,
+  "left_over_median_px": 0.54,
+  "left_over_p90_px": 10.97,
+  "within_2px_share": 0.777,
+  "left_over_mean_xy": [
+   -0.05,
+   0.1
+  ]
+ },
+ "Green": {
+  "tiles": 1121,
+  "ortho_median_px": 4.64,
+  "predicted_median_px": 4.45,
+  "left_over_median_px": 0.55,
+  "left_over_p90_px": 11.74,
+  "within_2px_share": 0.767,
+  "left_over_mean_xy": [
+   -0.04,
+   0.08
+  ]
+ },
+ "NIR": {
+  "tiles": 1081,
+  "ortho_median_px": 4.41,
+  "predicted_median_px": 4.39,
+  "left_over_median_px": 0.56,
+  "left_over_p90_px": 11.26,
+  "within_2px_share": 0.785,
+  "left_over_mean_xy": [
+   0.01,
+   0.1
+  ]
+ },
+ "RedEdge": {
+  "tiles": 1086,
+  "ortho_median_px": 4.55,
+  "predicted_median_px": 4.39,
+  "left_over_median_px": 0.64,
+  "left_over_p90_px": 11.08,
+  "within_2px_share": 0.772,
+  "left_over_mean_xy": [
+   -0.04,
+   0.14
+  ]
+ }
+}
