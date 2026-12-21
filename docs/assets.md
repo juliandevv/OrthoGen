@@ -77,6 +77,9 @@ its settings.
 | `combined_prewarp_60_mapfix` | 27 GB | The reference's settings with the prewarp bug fixed. Use it for MS comparisons |
 | `metric_60`, `mapfix_src` | small | Ortho metric validation, and the code copy the fixed run used |
 | `band_60` | 1.7 GB | Phase 2: band matches on four flights, and COLMAP solves of a second flight with Green as a free camera (`site2/sparse/rig/0`) |
+| `combined_prewarp_60_odx388`, `combined_prewarp_60_odx388_lens` | | ODX 3.8.8, as solved (wrong focal length) and with the lens held. Compare with the second ([runs.md](odx/runs.md) → "ODX 3.8.8") |
+| `ortho_60` | | Our orthophotos: `p60b` is the best map of the test block, `rig9.json` its band poses. Older maps beside it are superseded |
+| `rigba_60` | 1.2 GB | Rolling-shutter and joint-adjustment study, with COLMAP solves of two more flights |
 | `audit_60` | 6.1 GB | Audit of Phase 1: scripts, logs and extra solves |
 | `smoke_linux_10` | 3.3 GB | 10-capture smoke test |
 
@@ -94,6 +97,7 @@ gone; their numbers are in [odx/runs.md](odx/runs.md).
 | Image | Version | For |
 |---|---|---|
 | `webodm/nodeodx:gpu` | ODX 3.8.4 (image of 2026-09-24) | The harness. Don't update it: the reference was made with it |
+| `webodm/nodeodx` 3.8.8, by digest only | `webodm/nodeodx@sha256:29c26321ca4674c3ad81627bda94a4ce8c25ec16a1a02c7905dbe12efa558c6c` | Comparison only. Solves a wrong focal length ([runs.md](odx/runs.md)) |
 | `colmap/colmap:latest` | 4.3.0.dev0 with CUDA (2026-11-09), no Python or pycolmap | Geometry. Use it by digest: `colmap/colmap@sha256:4ffca49467bed9f1aef6944c5822d3da3b9257b3253fb4f0e22c012673185d98` |
 
 ## Related repos

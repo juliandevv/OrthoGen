@@ -1,0 +1,258 @@
+{
+ "corteva | T 0.0 | nothing of its own": {
+  "score": [
+   1.86,
+   3.24,
+   234
+  ],
+  "f_by_flight": {
+   "null": -1.95
+  },
+  "own_f": -1.95,
+  "aspect": 0.57
+ },
+ "corteva | T 0.0 | own focal": {
+  "score": [
+   0.44,
+   0.93,
+   234
+  ],
+  "f_by_flight": {
+   "site2": -0.57,
+   "site3": -1.68,
+   "site4": -3.07
+  },
+  "own_f": -3.23,
+  "aspect": 0.72
+ },
+ "corteva | T 28.5 | nothing of its own": {
+  "score": [
+   2.1,
+   3.31,
+   234
+  ],
+  "f_by_flight": {
+   "null": -1.99
+  },
+  "own_f": -1.99,
+  "aspect": -1.79
+ },
+ "corteva | T 28.5 | own focal": {
+  "score": [
+   0.38,
+   0.84,
+   234
+  ],
+  "f_by_flight": {
+   "site2": -0.65,
+   "site3": -1.69,
+   "site4": -3.06
+  },
+  "own_f": -3.38,
+  "aspect": -1.7
+ },
+ "site2 | T 0.0 | nothing of its own": {
+  "score": [
+   2.55,
+   6.5,
+   221
+  ],
+  "f_by_flight": {
+   "null": -2.63
+  },
+  "own_f": -2.63,
+  "aspect": 0.66
+ },
+ "site2 | T 0.0 | own focal": {
+  "score": [
+   0.53,
+   2.61,
+   221
+  ],
+  "f_by_flight": {
+   "corteva": -3.23,
+   "site3": -1.71,
+   "site4": -3.1
+  },
+  "own_f": -0.61,
+  "aspect": 0.75
+ },
+ "site2 | T 28.5 | nothing of its own": {
+  "score": [
+   2.39,
+   6.25,
+   221
+  ],
+  "f_by_flight": {
+   "null": -2.68
+  },
+  "own_f": -2.68,
+  "aspect": -1.73
+ },
+ "site2 | T 28.5 | own focal": {
+  "score": [
+   0.45,
+   2.03,
+   221
+  ],
+  "f_by_flight": {
+   "corteva": -3.34,
+   "site3": -1.71,
+   "site4": -3.07
+  },
+  "own_f": -0.67,
+  "aspect": -1.7
+ },
+ "site3 | T 0.0 | nothing of its own": {
+  "score": [
+   1.52,
+   3.66,
+   515
+  ],
+  "f_by_flight": {
+   "null": -2.71
+  },
+  "own_f": -2.71,
+  "aspect": 0.85
+ },
+ "site3 | T 0.0 | own focal": {
+  "score": [
+   0.59,
+   1.67,
+   515
+  ],
+  "f_by_flight": {
+   "corteva": -3.21,
+   "site2": -0.6,
+   "site4": -3.07
+  },
+  "own_f": -1.82,
+  "aspect": 0.84
+ },
+ "site3 | T 28.5 | nothing of its own": {
+  "score": [
+   1.49,
+   3.54,
+   515
+  ],
+  "f_by_flight": {
+   "null": -2.72
+  },
+  "own_f": -2.72,
+  "aspect": -1.63
+ },
+ "site3 | T 28.5 | own focal": {
+  "score": [
+   0.45,
+   1.15,
+   515
+  ],
+  "f_by_flight": {
+   "corteva": -3.29,
+   "site2": -0.64,
+   "site4": -3.01
+  },
+  "own_f": -1.61,
+  "aspect": -1.68
+ },
+ "site4 | T 0.0 | nothing of its own": {
+  "score": [
+   1.61,
+   3.54,
+   341
+  ],
+  "f_by_flight": {
+   "null": -1.96
+  },
+  "own_f": -1.96,
+  "aspect": 0.81
+ },
+ "site4 | T 0.0 | own focal": {
+  "score": [
+   0.36,
+   1.11,
+   341
+  ],
+  "f_by_flight": {
+   "corteva": -3.27,
+   "site2": -0.61,
+   "site3": -1.74
+  },
+  "own_f": -3.12,
+  "aspect": 0.89
+ },
+ "site4 | T 28.5 | nothing of its own": {
+  "score": [
+   1.56,
+   3.41,
+   341
+  ],
+  "f_by_flight": {
+   "null": -2.03
+  },
+  "own_f": -2.03,
+  "aspect": -1.63
+ },
+ "site4 | T 28.5 | own focal": {
+  "score": [
+   0.34,
+   0.98,
+   341
+  ],
+  "f_by_flight": {
+   "corteva": -3.37,
+   "site2": -0.67,
+   "site3": -1.73
+  },
+  "own_f": -3.07,
+  "aspect": -1.64
+ },
+ "turn_corr_corteva": {
+  "R": [
+   0.95,
+   0.7,
+   0.84
+  ],
+  "RE": [
+   0.93,
+   0.75,
+   0.77
+  ]
+ },
+ "turn_corr_site2": {
+  "R": [
+   0.42,
+   0.69,
+   0.39
+  ],
+  "RE": [
+   0.55,
+   0.63,
+   0.54
+  ]
+ },
+ "turn_corr_site3": {
+  "R": [
+   0.93,
+   0.78,
+   0.61
+  ],
+  "RE": [
+   0.79,
+   0.53,
+   0.36
+  ]
+ },
+ "turn_corr_site4": {
+  "R": [
+   0.8,
+   0.21,
+   0.72
+  ],
+  "RE": [
+   0.81,
+   0.75,
+   0.66
+  ]
+ }
+}

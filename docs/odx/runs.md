@@ -130,6 +130,33 @@ Disk: A 23 GB, B 27 GB (ortho 2.2 / 2.5 GB, B's DSM 0.2 GB at 1.3 cm, LAZ 73 MB)
   ([band-alignment.md](band-alignment.md) → "The 6 cm offset: cause and fix").
 
 
+## ODX 3.8.8 (2026-12-21)
+
+**Don't move the harness to 3.8.8 unless the lens is held.** On the test block it solves a
+focal length of 3470 to 3473 px in every one of four solves, with 12 or 32 threads and with two versions
+of the images. ODX 3.8.4 on the same images gives 3703.2 px and COLMAP 3706.
+
+| | 3.8.8 as solved | 3.8.8, lens held at 3.8.4's values |
+|---|---|---|
+| Run | `combined_prewarp_60_odx388` | `combined_prewarp_60_odx388_lens` |
+| Focal length | 3470 px | 3705 px |
+| Surface against COLMAP's | 3.3 m high in the west, a 3–4 m step in the east | an even 5 cm high, like 3.8.4 |
+| Cameras against RTK | about 1 cm | about 1 cm |
+| Time, without staging | 7.1 min | 6.5 min |
+
+- **The cameras matched RTK in both cases**, so that check didn't show the fault. Compare the
+  focal length with DJI's or an earlier solve instead.
+- Which change after 3.8.4 causes it hasn't been traced. Releases 3.8.5 to 3.8.8 changed how
+  RTK precision is handled and updated OpenSfM.
+- To hold the lens: `combined-sfm --hold-cameras cameras.json`.
+- **Hole filling had failed in the earlier Linux runs we checked** (`_full`, `_mapfix`): GDAL
+  couldn't write its temporary file as a non-root user. `tools/container.sh` now sets
+  `CPL_TMPDIR=/tmp`. The effect on the older results isn't known.
+- Memory: unlimited, a run took the machine to 23 of 29 GB. With a 22 GB cap and
+  `--max-concurrency 12` it stayed at 14 GB.
+
+How this compares with our own map: [ortho-vs-odx.md](../pipeline/ortho-vs-odx.md).
+
 ## Notes on runs 1–3
 
 **Run 1 — baseline (stock ODM, all 5 bands).** Reference/control. Reconstruction

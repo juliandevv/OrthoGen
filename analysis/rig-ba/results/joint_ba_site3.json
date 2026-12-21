@@ -1,0 +1,293 @@
+{
+ "site3 | all, RGB": {
+  "iterations": 60,
+  "obs_rgb": 246173,
+  "obs_green": 0,
+  "px_rgb": 0.708,
+  "f": 3703.27,
+  "f_sd": 0.13,
+  "green_held_out": [
+   0.32,
+   1.04,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "site3 | all, RGB, RGB readout free": {
+  "iterations": 60,
+  "obs_rgb": 246173,
+  "obs_green": 0,
+  "px_rgb": 0.708,
+  "f": 3703.27,
+  "f_sd": 0.13,
+  "T_rgb_ms": -0.08,
+  "T_rgb_sd_ms": 0.09,
+  "green_held_out": [
+   0.32,
+   1.04,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "site3 | all, RGB+Green": {
+  "iterations": 58,
+  "obs_rgb": 246173,
+  "obs_green": 6874,
+  "px_rgb": 0.714,
+  "f": 3703.2,
+  "f_sd": 0.13,
+  "px_green": 0.167,
+  "D_ms": 25.1,
+  "T_ms": 28.35,
+  "T_sd_ms": 0.54,
+  "green_f": -3.0,
+  "green_aspect": -1.64,
+  "rig_rotation_sd_mdeg": [
+   12.5,
+   10.2,
+   10.4
+  ],
+  "green_held_out": [
+   0.36,
+   1.04,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.3,
+   0.3
+  ]
+ },
+ "site3 | all, RGB+Green, stiff rig": {
+  "iterations": 60,
+  "obs_rgb": 246173,
+  "obs_green": 6874,
+  "px_rgb": 0.714,
+  "f": 3703.19,
+  "f_sd": 0.13,
+  "px_green": 0.167,
+  "D_ms": 26.8,
+  "T_ms": 28.84,
+  "T_sd_ms": 0.53,
+  "green_f": -3.0,
+  "green_aspect": -1.67,
+  "rig_rotation_sd_mdeg": [
+   7.0,
+   9.4,
+   5.6
+  ],
+  "green_held_out": [
+   0.36,
+   1.03,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.3,
+   0.3
+  ]
+ },
+ "site3 | all, RGB+Green, no readout": {
+  "iterations": 60,
+  "obs_rgb": 246173,
+  "obs_green": 6874,
+  "px_rgb": 0.716,
+  "f": 3703.2,
+  "f_sd": 0.13,
+  "px_green": 0.176,
+  "D_ms": 26.2,
+  "T_ms": 0.0,
+  "T_sd_ms": 0.0,
+  "green_f": -2.92,
+  "green_aspect": 0.62,
+  "rig_rotation_sd_mdeg": [
+   13.6,
+   10.5,
+   11.9
+  ],
+  "green_held_out": [
+   0.52,
+   1.54,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.2,
+   0.3
+  ]
+ },
+ "site3 | nadir, RGB": {
+  "iterations": 59,
+  "obs_rgb": 217764,
+  "obs_green": 0,
+  "px_rgb": 0.705,
+  "f": 3710.67,
+  "f_sd": 2.84,
+  "green_held_out": [
+   0.32,
+   1.05,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -30.5,
+   0.6
+  ]
+ },
+ "site3 | nadir, RGB+Green": {
+  "iterations": 60,
+  "obs_rgb": 217764,
+  "obs_green": 6865,
+  "px_rgb": 0.711,
+  "f": 3709.5,
+  "f_sd": 2.83,
+  "px_green": 0.164,
+  "D_ms": 25.1,
+  "T_ms": 28.47,
+  "T_sd_ms": 0.37,
+  "green_f": -1.29,
+  "green_aspect": -1.65,
+  "rig_rotation_sd_mdeg": [
+   12.8,
+   10.2,
+   10.3
+  ],
+  "green_held_out": [
+   0.35,
+   1.03,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -25.9,
+   0.9
+  ]
+ },
+ "site3 | nadir, RGB+Green, stiff rig": {
+  "iterations": 60,
+  "obs_rgb": 217764,
+  "obs_green": 6865,
+  "px_rgb": 0.711,
+  "f": 3710.23,
+  "f_sd": 2.83,
+  "px_green": 0.165,
+  "D_ms": 26.8,
+  "T_ms": 28.65,
+  "T_sd_ms": 0.36,
+  "green_f": -1.1,
+  "green_aspect": -1.66,
+  "rig_rotation_sd_mdeg": [
+   6.9,
+   9.4,
+   5.6
+  ],
+  "green_held_out": [
+   0.35,
+   1.03,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -28.8,
+   0.9
+  ]
+ },
+ "site3 | nadir, RGB+Green, stiff rig, Green focal from other flights": {
+  "iterations": 60,
+  "obs_rgb": 217764,
+  "obs_green": 6865,
+  "px_rgb": 0.711,
+  "f": 3708.76,
+  "f_sd": 2.39,
+  "px_green": 0.165,
+  "D_ms": 26.8,
+  "T_ms": 28.65,
+  "T_sd_ms": 0.36,
+  "green_f": -1.49,
+  "green_aspect": -1.66,
+  "rig_rotation_sd_mdeg": [
+   6.9,
+   9.4,
+   5.6
+  ],
+  "green_held_out": [
+   0.35,
+   1.03,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -22.9,
+   0.9
+  ]
+ },
+ "site3 | nadir, RGB, focal held at 3705 +- 2": {
+  "iterations": 50,
+  "obs_rgb": 217764,
+  "obs_green": 0,
+  "px_rgb": 0.705,
+  "f": 3706.55,
+  "f_sd": 1.63,
+  "green_held_out": [
+   0.32,
+   1.05,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -13.8,
+   0.5
+  ]
+ },
+ "site3 | all, RGB, 1 in 5 RTK withheld": {
+  "iterations": 52,
+  "obs_rgb": 246173,
+  "obs_green": 0,
+  "px_rgb": 0.708,
+  "f": 3703.23,
+  "f_sd": 0.14,
+  "withheld_rtk_cm": {
+   "horizontal_rms": 3.88,
+   "vertical_rms": 1.79
+  },
+  "green_held_out": [
+   0.32,
+   1.04,
+   515
+  ],
+  "height_vs_reference_cm": [
+   -0.1,
+   0.2
+  ]
+ },
+ "site3 | all, RGB+Green, 1 in 5 RTK withheld": {
+  "iterations": 60,
+  "obs_rgb": 246173,
+  "obs_green": 6874,
+  "px_rgb": 0.714,
+  "f": 3703.17,
+  "f_sd": 0.14,
+  "px_green": 0.167,
+  "D_ms": 25.3,
+  "T_ms": 28.46,
+  "T_sd_ms": 0.37,
+  "green_f": -3.01,
+  "green_aspect": -1.65,
+  "rig_rotation_sd_mdeg": [
+   12.5,
+   10.2,
+   10.4
+  ],
+  "withheld_rtk_cm": {
+   "horizontal_rms": 4.09,
+   "vertical_rms": 1.74
+  },
+  "green_held_out": [
+   0.36,
+   1.04,
+   515
+  ],
+  "height_vs_reference_cm": [
+   0.1,
+   0.5
+  ]
+ }
+}

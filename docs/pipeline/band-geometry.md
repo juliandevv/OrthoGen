@@ -88,8 +88,29 @@ capture through Green.
   At 4.4 m/s they place the MS camera about 12 cm short. Don't use them as MS
   camera positions.
 
-Why the tags are wrong isn't known. Few captures are slow (most fly at a constant
+Rolling shutter explains about half of the difference (next section). Few captures are slow (most fly at a constant
 speed), so the slope rests on a handful of frames per flight.
+
+## Rolling shutter
+
+**Measured 2026-12-21** on the same four flights, scored on matches and not yet on a
+finished map. Method, all tables and code: [RESULT.md](../../analysis/rig-ba/RESULT.md).
+
+- **The MS cameras read out top to bottom in 28.5 ± 3 ms**, top row first in the direction
+  of flight. RGB has no such effect (0.6 ms or less).
+- The middle MS row is exposed about 53 ms after RGB. Half the readout covers 14 ms of the
+  26 ms the tags miss; about 12 ms has no explanation yet. The delay looks constant rather
+  than a multiple of the logged gap, on only three useful captures.
+- **At one steady speed a lens fit hides it**, so the test block gains only 1 to 2 mm. Where
+  speed varies it matters: on the flight with trees, held-out p95 goes from 3.1 to 1.6 RGB px
+  for NIR and from 3.1 to 2.1 for Green.
+- Hold the readout fixed. The test block alone can't measure it.
+- **MS focal length against RGB changes by up to 0.27 % between flights**, all bands together.
+  Fit it once per flight. With that one number refitted, a lens from other flights gives Green
+  0.8 to 2.0 px at p95, against 3.3 to 6.3 without.
+- **A joint bundle adjustment of RGB and Green isn't worth it.** It doesn't improve band error,
+  RGB focal length or withheld RTK, and doesn't rescue flights without oblique frames. For
+  those, holding the RGB focal length near 3705 ± 2 px helps more.
 
 ## Other causes of shift
 

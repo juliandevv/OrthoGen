@@ -21,7 +21,8 @@ imagery, runs, access).
 |---|---|
 | [architecture.md](docs/pipeline/architecture.md) | Stages from raw images to stored maps, what each one takes and gives, which tool does it, how geometry is checked, frames and conventions |
 | [colmap-vs-odx.md](docs/pipeline/colmap-vs-odx.md) | Phase 1 result: COLMAP against the ODX reference for poses and surface, the setup to use, what the oblique frames contribute, time and memory |
-| [band-geometry.md](docs/pipeline/band-geometry.md) | How the MS bands sit relative to the RGB: DJI's matrices, the fixed-homography measurement, exposure gap, oblique frames, metadata traps |
+| [ortho-vs-odx.md](docs/pipeline/ortho-vs-odx.md) | Phase 3 result: our orthophoto against ODX 3.8.8, for band alignment, detail, position and coverage |
+| [band-geometry.md](docs/pipeline/band-geometry.md) | How the MS bands sit relative to the RGB: DJI's matrices, the fixed-homography measurement, exposure gap, rolling shutter, oblique frames, metadata traps |
 
 **ODX harness, the reference** (`docs/odx/`)
 
@@ -44,6 +45,8 @@ imagery, runs, access).
 | [analysis/band-geometry/](analysis/band-geometry/band_strategies.py) | Phase 2: band matches, fixed transforms, exposure gap, and a second flight in COLMAP, run on office in `work/band_60/`; results in `results/`. `fixed_offset.py` is the first, Green-only test |
 | [analysis/ortho-metric/](analysis/ortho-metric/validate.py) | Tests of `tools/measure_align.py` with known shifts, and the trace of the 6 cm offset to the prewarp; results in `results/` |
 | [analysis/colmap-vs-odx/](analysis/colmap-vs-odx/common.py) | Phase 1 scripts, run on office in `work/colmap_60/`: solves (`01_` to `05_*.sh`), comparisons with ODX, independent bundle adjustment; results in `results/` |
+| [analysis/ortho-build/](analysis/ortho-build/ortho.py) | Phases 2.5 and 3: 3D band poses, our orthophoto, and every comparison with ODX, run on office in `work/ortho_60/`; results in `results/` |
+| [analysis/rig-ba/](analysis/rig-ba/RESULT.md) | Rolling shutter and joint bundle adjustment on four flights, run on office in `work/rigba_60/`; write-up in `RESULT.md` |
 | `orthogen/`, `orthogen.sh`, `orthogen.bat` | The ODX harness ([harness.md](docs/odx/harness.md)) |
 | `tools/container.sh`, `tools/inspect.sh`, `tools/inspect.bat` | Run a project script, or the cross-band inspection tool, on the ODX Python |
 | `tools/sample_resources.sh` | Log a container's CPU, memory and GPU use |

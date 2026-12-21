@@ -1,0 +1,293 @@
+{
+ "corteva | all, RGB": {
+  "iterations": 33,
+  "obs_rgb": 200216,
+  "obs_green": 0,
+  "px_rgb": 0.535,
+  "f": 3706.98,
+  "f_sd": 0.22,
+  "green_held_out": [
+   0.3,
+   0.74,
+   234
+  ],
+  "height_vs_reference_cm": [
+   0.0,
+   0.0
+  ]
+ },
+ "corteva | all, RGB, RGB readout free": {
+  "iterations": 33,
+  "obs_rgb": 200216,
+  "obs_green": 0,
+  "px_rgb": 0.535,
+  "f": 3707.03,
+  "f_sd": 0.22,
+  "T_rgb_ms": 0.46,
+  "T_rgb_sd_ms": 0.33,
+  "green_held_out": [
+   0.3,
+   0.74,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -0.1,
+   0.0
+  ]
+ },
+ "corteva | all, RGB+Green": {
+  "iterations": 42,
+  "obs_rgb": 200216,
+  "obs_green": 9192,
+  "px_rgb": 0.54,
+  "f": 3706.97,
+  "f_sd": 0.22,
+  "px_green": 0.143,
+  "D_ms": 26.9,
+  "T_ms": 132.19,
+  "T_sd_ms": 3.32,
+  "green_f": -4.41,
+  "green_aspect": -11.23,
+  "rig_rotation_sd_mdeg": [
+   2.9,
+   8.6,
+   11.3
+  ],
+  "green_held_out": [
+   0.25,
+   0.56,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -0.0,
+   0.1
+  ]
+ },
+ "corteva | all, RGB+Green, stiff rig": {
+  "iterations": 41,
+  "obs_rgb": 200216,
+  "obs_green": 9192,
+  "px_rgb": 0.541,
+  "f": 3706.97,
+  "f_sd": 0.22,
+  "px_green": 0.143,
+  "D_ms": 26.0,
+  "T_ms": 131.49,
+  "T_sd_ms": 3.32,
+  "green_f": -4.41,
+  "green_aspect": -11.16,
+  "rig_rotation_sd_mdeg": [
+   2.9,
+   8.5,
+   10.3
+  ],
+  "green_held_out": [
+   0.25,
+   0.56,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -0.0,
+   0.1
+  ]
+ },
+ "corteva | all, RGB+Green, no readout": {
+  "iterations": 41,
+  "obs_rgb": 200216,
+  "obs_green": 9192,
+  "px_rgb": 0.542,
+  "f": 3706.91,
+  "f_sd": 0.22,
+  "px_green": 0.15,
+  "D_ms": 26.2,
+  "T_ms": 0.0,
+  "T_sd_ms": 0.0,
+  "green_f": -4.4,
+  "green_aspect": 1.18,
+  "rig_rotation_sd_mdeg": [
+   2.9,
+   8.6,
+   11.0
+  ],
+  "green_held_out": [
+   0.34,
+   0.9,
+   234
+  ],
+  "height_vs_reference_cm": [
+   0.0,
+   0.1
+  ]
+ },
+ "corteva | nadir, RGB": {
+  "iterations": 42,
+  "obs_rgb": 171247,
+  "obs_green": 0,
+  "px_rgb": 0.546,
+  "f": 3713.5,
+  "f_sd": 20.79,
+  "green_held_out": [
+   0.3,
+   0.74,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -10.7,
+   0.3
+  ]
+ },
+ "corteva | nadir, RGB+Green": {
+  "iterations": 38,
+  "obs_rgb": 171247,
+  "obs_green": 9171,
+  "px_rgb": 0.553,
+  "f": 3709.53,
+  "f_sd": 20.65,
+  "px_green": 0.142,
+  "D_ms": 13.7,
+  "T_ms": 30.15,
+  "T_sd_ms": 0.49,
+  "green_f": -3.7,
+  "green_aspect": -1.69,
+  "rig_rotation_sd_mdeg": [
+   2.8,
+   8.6,
+   11.0
+  ],
+  "green_held_out": [
+   0.3,
+   0.79,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -5.4,
+   0.4
+  ]
+ },
+ "corteva | nadir, RGB+Green, stiff rig": {
+  "iterations": 50,
+  "obs_rgb": 171247,
+  "obs_green": 9171,
+  "px_rgb": 0.553,
+  "f": 3717.98,
+  "f_sd": 20.61,
+  "px_green": 0.142,
+  "D_ms": 13.3,
+  "T_ms": 30.14,
+  "T_sd_ms": 0.49,
+  "green_f": -1.43,
+  "green_aspect": -1.7,
+  "rig_rotation_sd_mdeg": [
+   2.8,
+   8.5,
+   10.0
+  ],
+  "green_held_out": [
+   0.3,
+   0.79,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -17.1,
+   0.4
+  ]
+ },
+ "corteva | nadir, RGB+Green, stiff rig, Green focal from other flights": {
+  "iterations": 34,
+  "obs_rgb": 171247,
+  "obs_green": 9171,
+  "px_rgb": 0.553,
+  "f": 3715.21,
+  "f_sd": 4.37,
+  "px_green": 0.142,
+  "D_ms": 13.3,
+  "T_ms": 30.14,
+  "T_sd_ms": 0.49,
+  "green_f": -2.17,
+  "green_aspect": -1.7,
+  "rig_rotation_sd_mdeg": [
+   2.8,
+   8.5,
+   10.0
+  ],
+  "green_held_out": [
+   0.3,
+   0.79,
+   234
+  ],
+  "height_vs_reference_cm": [
+   -13.3,
+   0.4
+  ]
+ },
+ "corteva | nadir, RGB, focal held at 3705 +- 2": {
+  "iterations": 29,
+  "obs_rgb": 171247,
+  "obs_green": 0,
+  "px_rgb": 0.547,
+  "f": 3705.06,
+  "f_sd": 1.99,
+  "green_held_out": [
+   0.3,
+   0.74,
+   234
+  ],
+  "height_vs_reference_cm": [
+   0.9,
+   0.3
+  ]
+ },
+ "corteva | all, RGB, 1 in 5 RTK withheld": {
+  "iterations": 39,
+  "obs_rgb": 200216,
+  "obs_green": 0,
+  "px_rgb": 0.534,
+  "f": 3706.98,
+  "f_sd": 0.23,
+  "withheld_rtk_cm": {
+   "horizontal_rms": 1.74,
+   "vertical_rms": 0.67
+  },
+  "green_held_out": [
+   0.3,
+   0.74,
+   234
+  ],
+  "height_vs_reference_cm": [
+   0.1,
+   0.0
+  ]
+ },
+ "corteva | all, RGB+Green, 1 in 5 RTK withheld": {
+  "iterations": 39,
+  "obs_rgb": 200216,
+  "obs_green": 9192,
+  "px_rgb": 0.541,
+  "f": 3706.93,
+  "f_sd": 0.23,
+  "px_green": 0.147,
+  "D_ms": 13.9,
+  "T_ms": 30.16,
+  "T_sd_ms": 0.49,
+  "green_f": -4.41,
+  "green_aspect": -1.7,
+  "rig_rotation_sd_mdeg": [
+   2.8,
+   8.6,
+   11.0
+  ],
+  "withheld_rtk_cm": {
+   "horizontal_rms": 1.86,
+   "vertical_rms": 0.71
+  },
+  "green_held_out": [
+   0.3,
+   0.78,
+   234
+  ],
+  "height_vs_reference_cm": [
+   0.2,
+   0.1
+  ]
+ }
+}
