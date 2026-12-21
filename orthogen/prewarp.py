@@ -67,7 +67,7 @@ def warp_bands(capture, work_px: int = 900, frame: str = "raw", align: str = "ec
 
     ``align="ecc"`` (default) uses per-band ECC warm-started from the factory DewarpHMatrix —
     marginally better on the ODM ortho (60-cap test: ~5.7 cm median, tighter p90, 10x less
-    between-capture scale jitter; see RESULTS.md). ``align="feature"`` uses the SIFT stack
+    between-capture scale jitter; see docs/odx/band-alignment.md). ``align="feature"`` uses the SIFT stack
     anchor (``rig.feature_align_stack``: Green↔RGB-green anchor + MS↔MS) — more robust
     per capture (fixes the bands ECC drops: RedEdge ~58% / Green ~25% of captures), with
     ECC fallback for any band it can't place.
