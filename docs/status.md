@@ -19,8 +19,11 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 - **MS sits on the RGB to about 6 cm in the ODX ortho, as measured in
   September.** The measurement itself is now in doubt (open risk 1).
 - **One fixed transform maps Green onto RGB** to a median 0.54 px (0.7 cm) at
-  the frame centre and 2.1 px at worst, over all 53 nadir captures
-  ([pipeline/band-geometry.md](pipeline/band-geometry.md)).
+  the frame centre and 2.1 px at worst, over all 53 nadir captures ([pipeline/band-geometry.md](pipeline/band-geometry.md)).
+- **All four bands fit within one MS pixel at p95 on the test block** with one
+  transform each (2026-12-21). On three other flights that fails without a fit per
+  flight, a motion correction with a 55 ms gap (tags say 27), and a real 3D pose
+  for anything tall (same doc).
 - **COLMAP can replace ODX for geometry on this block, given oblique frames**
   (2026-12-21, [pipeline/colmap-vs-odx.md](pipeline/colmap-vs-odx.md)). 60/60
   cameras, withheld cameras within 2.6 cm of RTK, no dome. Its DSM is 5.7 cm below ODX's, and without ground points we can't
@@ -32,7 +35,7 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 | Phase ([roadmap.md](roadmap.md)) | Status |
 |---|---|
 | 1 COLMAP geometry against ODX | done 2026-12-21; DSM offset misses the proposed gate, user to decide |
-| 2 Band geometry | Green measured; metric and three bands to do |
+| 2 Band geometry | all bands measured on four flights; 3D rig poses to do |
 | 3 Orthorectify and blend | todo, can start on COLMAP's poses and DSM |
 | 4 Scale and generalise | todo |
 | 5 Package and store | todo |
@@ -70,10 +73,11 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 1. **The ortho alignment metric may miss large errors.** RedEdge scored like
    the other bands even though ECC failed on 7 of 12 captures in a sweep. Until
    roadmap 2.1 is done, don't quote the 6 cm figure as a limit.
-2. **The fixed transform is proven for one band on one flat field.** NIR
-   matches RGB worst and matters most for the index.
-3. **Everything rests on one 90 × 90 m block.** No ground points, and no second
-   site yet, though suitable flights are on office
+2. **Bands move against each other between flights**, by up to 3.8 MS px at the
+   centre, cause unknown. Each flight needs its own fit. NIR has the fewest direct
+   matches to RGB and matters most for the index.
+3. **The surface comparison rests on one 90 × 90 m block**, with no ground points.
+   Band geometry and the camera calibration were also tested on other flights
    ([assets.md](assets.md) → "Imagery").
 4. **The full 391-capture flight is missing** from the laptop and office's main
    disk. Office's USB drive doesn't have it, but
@@ -85,5 +89,6 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 7. **Geometry depends on the oblique frames.** With nadir frames only, the
    focal length drifts and the ground lands 2 m or more too low. One oblique frame
    already removes the metre-level error, and holding a calibration from another
-   solve works within this flight. Untested: a full flight, and whether a
-   calibration holds between flights. Until then, fly an oblique pass.
+   solve works within this flight. Held on another
+   flight 7 days away, it gave the ground within 3.4 cm. Untested: a full flight,
+   and longer gaps. Until then, fly an oblique pass.

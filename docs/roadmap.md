@@ -51,8 +51,8 @@ dome or tilt; any larger difference explained.
 | 2.1 | Validate `tools/measure_align.py` (recovered, never tested), or replace it: shift a band by known amounts from 0.5 to 60 px and check it reports them | todo |
 | 2.2 | Run it on both ODX orthos on office, to settle the "6 cm floor" | todo |
 | 2.3 | Fixed Green → RGB transform | done (Green only, 2026-12-21, [pipeline/band-geometry.md](pipeline/band-geometry.md)) |
-| 2.4 | Fixed transforms for Red, RedEdge and NIR, tied through Green. Compare with DJI's `CalibratedHMatrix` | todo |
-| 2.5 | Turn the transforms into rig poses, and test whether a speed × exposure-gap correction helps | todo |
+| 2.4 | Fixed transforms for Red, RedEdge and NIR, tied through Green. Compare with DJI's `CalibratedHMatrix` | done (2026-12-21, four flights): works per flight, not across flights |
+| 2.5 | Turn the transforms into rig poses, and test whether a speed × exposure-gap correction helps | correction tested 2026-12-21: it helps, with a 55 ms gap. Rig poses todo, and needed for anything tall |
 
 **Gate (proposed):** every band within 1 MS pixel (2.6 cm) of RGB at p95 on
 the nadir captures, with a metric that has passed 2.1.
@@ -79,7 +79,7 @@ worse than ODX on sharpness and coverage.
 | 4.1 | Find the full 391-capture flight and copy it to office ([assets.md](assets.md) → "Imagery") | todo |
 | 4.2 | Run the whole flight: tiling, memory, time | todo |
 | 4.3 | Run a second site with other relief, speed or height, to test the fixed rig. Candidates found on office ([assets.md](assets.md) → "Imagery") | todo |
-| 4.3b | Solve a second flight with intrinsics held from this one, to see whether a calibration carries over | todo |
+| 4.3b | Solve a second flight with intrinsics held from this one, to see whether a calibration carries over | done (2026-12-21): 3.4 cm in height over 7 days |
 | 4.4 | Surveyed ground points for absolute accuracy | todo |
 
 **Gate (proposed):** the full flight runs unattended on office, and the band

@@ -30,19 +30,71 @@ undistorted RGB and MS_G (1172 or more inliers each), script
 This replaces the September finding that the transform changes by about 6 px
 from capture to capture ([band-alignment.md](../odx/band-alignment.md)).
 
-**Limits:** Green only, one flat field, one flight, nearly constant speed. Red,
-RedEdge and NIR are still to be measured ([roadmap.md](../roadmap.md) →
-"Phase 2: band geometry").
+## All four bands, four flights
 
-## Why it could still move
+**Measured 2026-12-21**, nadir captures, SIFT matches, RGB lens model from the
+Phase 1 solve. Fixed parts were fitted on every other capture and scored on the
+rest, using direct band-to-RGB matches that no fit used (for Green, a held-out
+half of its matches). Score: median offset of each cell of a 3 × 3 grid over the
+image, p95 in RGB px. One MS pixel is about 2 RGB px.
 
-- **Exposure gap.** MS fires 26.9–27.8 ms after RGB. At about 4.4 m/s that is
-  about 12 cm of travel. At constant speed and height it looks like part of the
-  fixed offset; at another speed it won't. A correction of speed × gap is the
-  likely fix.
-- **Height.** A fixed homography is exact for one ground distance. Another
-  flying height or strong relief changes the part caused by the lens spacing
-  and the exposure gap. A rig with a real 3D offset handles both.
+| Flight (scored captures) | Method | Green | Red | RedEdge | NIR |
+|---|---|---|---|---|---|
+| Test block, 50 m (26) | one fixed transform | 1.6 | 1.9 | 1.5 | 1.6 |
+| | plus rotation per capture | 1.4 | 1.6 | 1.1 | 1.4 |
+| `202609231530_002`, 54 m (14) | one fixed transform | 3.2 | 2.7 | 3.3 | 3.7 |
+| | plus rotation per capture | 1.4 | 1.4 | 1.7 | 1.9 |
+| `202609020956_002`, 150 m (13) | one fixed transform | 9.7 | 9.9 | 11.1 | 9.0 |
+| | plus motion | 2.5 | 2.5 | 3.0 | 2.2 |
+| | plus rotation per capture | 1.6 | 2.6 | 3.0 | 1.6 |
+| `202609021031_006`, 50 m, trees and buildings (15) | one fixed transform | 7.2 | 7.3 | 7.6 | 6.1 |
+| | plus rotation per capture | 4.5 | 5.8 | 7.4 | 4.6 |
+
+"Rotation per capture" starts from the motion-corrected transform and fits three
+angles to that capture's Green matches. NIR has few direct matches (11 to 56
+cells per flight), so its figures are the least certain. Scripts and results:
+[analysis/band-geometry](../../analysis/band-geometry/band_strategies.py).
+
+1. **On the test block, one fixed transform per band is enough**: p95 is 2.5 cm
+   or less in every band.
+2. **Bands must be tied to Green per flight.** Within a flight RedEdge and NIR
+   hold to Green within about 0.2 MS px, except for a drift of about 1 px through
+   the 150 m flight. Between flights their centres move by up to 3.8 and 2.9 MS px.
+   The cause isn't known; temperature is one guess. Red moves by 0.5 px.
+3. **Slower frames shift along the flight direction.** See the next section.
+4. **Anything tall misses.** On the flight with trees, ground matches fit and
+   tree crowns are off by 4 px or more, even with a free homography per capture.
+   A homography is exact for one plane only.
+
+**For the pipeline (proposed):** give each MS frame a real 3D pose and project it
+onto the surface model. Fit the bands to Green once per flight, and correct each
+capture through Green.
+
+## The exposure gap is about 55 ms, not 27
+
+`UTCAtExposure` puts MS 27 ms after RGB. The images say about twice that:
+
+- **From image shift, four flights:** the shift is 1.97 ± 0.04 times speed ×
+  logged gap, or about 53 ms. Acceleration adds nothing measurable. Fitted on the
+  other three flights, the correction cuts the 150 m flight's p95 over the frame
+  from 10.5 to 3.5 px. With it, the offset at rest agrees between flights to
+  1.4 px.
+- **From camera positions:** the `202609021031_006` flight solved in COLMAP with
+  Green as a free camera (70 pairs, no rig or GPS constraint on Green) puts MS
+  ahead of RGB by 54.6 ± 3.0 ms × speed on the 61 nadir pairs. So the shift is
+  mostly travel. A small rotation with speed (about 0.01° per m/s) also shows, and
+  the two are hard to separate over fields this flat.
+- **DJI's own MS position tags use the 27 ms**, plus about 2 cm of lens spacing.
+  At 4.4 m/s they place the MS camera about 12 cm short. Don't use them as MS
+  camera positions.
+
+Why the tags are wrong isn't known. Few captures are slow (most fly at a constant
+speed), so the slope rests on a handful of frames per flight.
+
+## Other causes of shift
+
+- **Height.** A fixed homography is exact for one ground distance. The lens
+  spacing and the exposure gap both add parallax that depends on height.
 - **Oblique frames don't fit.** The seven at −45° sit at dy 29–39 px instead of
   21, rising as the drone slows. They aren't used for bands, so this only
   matters if they slip into a calibration.
@@ -53,7 +105,7 @@ RedEdge and NIR are still to be measured ([roadmap.md](../roadmap.md) →
 |---|---|---|
 | `DewarpData` | every file | Focal lengths, principal point offset, Brown distortion |
 | `DewarpHMatrix` | MS files | Undistorted MS pixels → RGB pixels. Good start, constant error above |
-| `CalibratedHMatrix` | MS files | Aligns the MS bands to each other. Others report it cutting NIR error from 20 px to 1 px ([software-landscape.md](../reference/software-landscape.md) → "M3M work by others"); untested here |
+| `CalibratedHMatrix` | MS files | Aligns the MS bands to each other. Others report it cutting NIR error from 20 px to 1 px ([software-landscape.md](../reference/software-landscape.md) → "M3M work by others"); on the test block `inv(H_green) · H_band` maps undistorted Red, RedEdge and NIR to Green within 1.5, 3.5 and 3.2 MS px (median), against 10 to 14 px uncorrected. A start, not a replacement for a fit |
 | `RelativeOpticalCenterX/Y` | MS files | Offset between MS lenses |
 | `UTCAtExposure` | every file | Gives the exposure gap |
 
@@ -74,4 +126,4 @@ From the September study ([band-alignment.md](../odx/band-alignment.md)):
 - **RGB `GimbalYawDegree` is 180° off on alternate flight legs.** Image motion
   shows the camera facing forward on all 9 pairs checked.
 - `DewarpFlag` is 0: images aren't undistorted in the camera.
-- Each MS file has its own latitude and longitude, a little ahead of the RGB's.
+- Each MS file has its own latitude and longitude, ahead of the RGB's by speed × 27 ms plus 2 cm. The images say it should be about 55 ms (above).

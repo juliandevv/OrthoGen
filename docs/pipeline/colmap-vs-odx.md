@@ -141,8 +141,11 @@ two-stage solves, different picks from the 7):
 | 7 | 3706.6 px | −5.6 cm |
 
 **A flight without obliques can reuse a calibration.** Holding intrinsics solved
-from one half of the block gave the other half's height within 1 cm. All of it
-is one flight, so whether the calibration holds between flights is untested. An
+from one half of the block gave the other half's height within 1 cm. **It also carried to a second flight, 7 days earlier** (`202609021031_006`, 70
+captures, measured 2026-12-21): nadir frames with this block's intrinsics put the
+ground 3.4 cm below that flight's own full solve, against 18.2 cm with DJI's. The
+two solves agree on focal length to 1.2 px (3705.2 against 3706.4) and on the
+principal point to 4 px in x. Two flights, one camera. An
 error of 1 px in focal length moves the ground about 1.4 cm.
 
 All 7 obliques come from one 12-second pass on one heading, so they share errors.

@@ -18,7 +18,7 @@ over the stages where that happens and use existing solvers for the rest.
 |---|---|---|---|
 | 1 | Ingest | Flight folder → captures with poses, RTK σ, intrinsics, nadir/oblique flag | `orthogen/metadata.py` (the flag is new) |
 | 2 | Geometry | RGB, nadir + oblique, with RTK position priors → camera poses and RGB intrinsics | COLMAP |
-| 3 | Band rig | One fixed transform per MS band relative to RGB → a pose or mapping for every MS frame | Our code; COLMAP rigs as an option |
+| 3 | Band rig | A 3D pose for every MS frame: bands tied to Green once per flight, each capture corrected through Green, 55 ms of travel after RGB ([band-geometry.md](band-geometry.md)) | Our code; COLMAP rigs as an option |
 | 4 | Surface | Poses + RGB, nadir + oblique → dense cloud → DSM | COLMAP dense stereo, our rasteriser |
 | 5 | Orthorectify | Raw band frame + pose + DSM → that frame on the ground grid | Our code |
 | 6 | Blend | Nadir frames on the grid → one mosaic per band | Our code |
