@@ -1,0 +1,10 @@
+{
+"whole": {"n": 119481732, "median_cm": 0.0, "nmad_cm": 0.0452454, "p5_cm": -0.236511, "p95_cm": 0.570679, "iqr_cm": 0.100708, "within_3cm": 0.995121, "within_10cm": 0.999617},
+"core": {"n": 43085853, "median_cm": 0.0152588, "nmad_cm": 0.106327, "p5_cm": -0.221252, "p95_cm": 0.398254, "iqr_cm": 0.12207, "within_3cm": 0.999899, "within_10cm": 1.0},
+"coverage_core": {"colmap": 0.999996, "reference": 1.0},
+"coverage_whole_of_reference": 0.869957,
+"coverage_core_10cm_cells": {"colmap": 1.0, "reference": 1.0},
+"surface_whole": {"cells": 20331, "cell_median_cm": 0.0, "cell_nmad_cm": 0.0, "tilt_cm_per_100m_east": 2.92714e-07, "tilt_cm_per_100m_north": -1.35688e-07, "dome_cm_at_50m": -3.99559e-06, "saddle_cm_at_50m": [-4.23658e-09, 6.5128e-07], "nmad_after_plane_cm": 3.71418e-07, "nmad_after_quadratic_cm": 5.44176e-06},
+"surface_core": {"cells": 7267, "cell_median_cm": 0.0167847, "cell_nmad_cm": 0.0248849, "tilt_cm_per_100m_east": -0.0267141, "tilt_cm_per_100m_north": 0.00772241, "dome_cm_at_50m": -0.00997868, "saddle_cm_at_50m": [-0.0238286, 0.00776189], "nmad_after_plane_cm": 0.024729, "nmad_after_quadratic_cm": 0.0254478},
+"horizontal_shift": {"tiles": 92, "median_east_cm": 0.23413, "median_north_cm": -0.302571, "magnitude_median_cm": 0.543141, "scale_ppm": -24.9253, "rotation_ppm": 4.13565, "resid_nmad_cm": 0.445997}
+}

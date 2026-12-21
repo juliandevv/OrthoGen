@@ -1,0 +1,10 @@
+{
+"odx points, ODX cameras": {"median_err_px": 1.273, "n": 3784, "median_cm": 1.15, "nmad_cm": 8.72, "tilt_cm_per_100m": [1.13, 1.68], "dome_cm_at_50m": 0.04},
+"odx points, COLMAP cameras": {"median_err_px": 1.278, "n": 3777, "median_cm": -2.78, "nmad_cm": 8.79, "tilt_cm_per_100m": [0.41, 3.74], "dome_cm_at_50m": 0.21},
+"odx points: same point, COLMAP minus ODX cameras": {"n": 6204, "median_dz_cm": -4.01, "nmad_dz_cm": 1.14, "median_dxy_cm": [0.16, 0.88], "ground_scale_ppm": 15.6},
+"colmap points, ODX cameras": {"median_err_px": 0.742, "n": 36056, "median_cm": -1.19, "nmad_cm": 5.94, "tilt_cm_per_100m": [1.79, 0.56], "dome_cm_at_50m": -0.06},
+"colmap points, COLMAP cameras": {"median_err_px": 0.724, "n": 36066, "median_cm": -5.05, "nmad_cm": 5.92, "tilt_cm_per_100m": [1.39, 2.99], "dome_cm_at_50m": 0.28},
+"colmap points: same point, COLMAP minus ODX cameras": {"n": 52514, "median_dz_cm": -3.92, "nmad_dz_cm": 1.06, "median_dxy_cm": [0.14, 0.86], "ground_scale_ppm": 38.8},
+"colmap points, ODX poses, COLMAP intrinsics": {"median_err_px": 0.807, "n": 35946, "median_cm": -4.0, "nmad_cm": 6.51, "tilt_cm_per_100m": [2.14, 0.86], "dome_cm_at_50m": 0.06},
+"colmap points, COLMAP poses, ODX intrinsics": {"median_err_px": 0.806, "n": 35951, "median_cm": -2.18, "nmad_cm": 6.54, "tilt_cm_per_100m": [1.17, 2.73], "dome_cm_at_50m": 0.22}
+}

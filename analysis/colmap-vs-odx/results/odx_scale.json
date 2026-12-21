@@ -1,0 +1,5 @@
+{
+"dense-stage cameras": {"count": 60, "against_RTK_utm": {"scale_ppm": 384.3, "rot_deg": 0.0073, "resid_std_mm": [1.09, 3.17, 2.4]}, "against_RTK_enu": {"scale_ppm": 2.6, "rot_deg": 0.5444, "resid_std_mm": [1.09, 3.17, 2.39]}},
+"DSM shift, COLMAP odx frame": {"tiles": 95, "median_response": 0.147, "colmap_minus_odx_scale_ppm": 397, "sd_ppm": 171, "rotation_ppm": 36, "shift_east_cm": 0.36, "shift_north_cm": 0.9, "resid_cm": 2.79},
+"DSM shift, COLMAP utm frame": {"tiles": 103, "median_response": 0.139, "colmap_minus_odx_scale_ppm": 30, "sd_ppm": 129, "rotation_ppm": -143, "shift_east_cm": 1.17, "shift_north_cm": 1.35, "resid_cm": 2.83}
+}
