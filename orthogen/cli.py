@@ -312,6 +312,10 @@ def cmd_combined_sfm(args):
         settings["feature-quality"] = args.feature_quality
     if args.pc_quality:
         settings["pc-quality"] = args.pc_quality
+    if args.hold_cameras:
+        settings.update({"cameras": args.hold_cameras, "use-fixed-camera-params": True})
+    if args.max_concurrency:
+        settings["max-concurrency"] = args.max_concurrency
     # --prewarp implies skip-band-alignment (we own the MS placement)
     if args.skip_band_alignment or args.prewarp:
         settings["skip-band-alignment"] = True
@@ -412,6 +416,10 @@ def build_parser() -> argparse.ArgumentParser:
                    help="ECC working resolution for --prewarp --align ecc (default 900)")
     c.add_argument("--prewarp-workers", type=int, default=None,
                    help="parallel workers for --prewarp staging (default min(8, cpu))")
+    c.add_argument("--hold-cameras", default=None, metavar="CAMERAS_JSON",
+                   help="hold the lens at a sound run's cameras.json (ODX 3.8.8 solves it wrongly here)")
+    c.add_argument("--max-concurrency", type=int, default=None,
+                   help="ODX threads (default: all). Fewer threads need less memory")
     c.add_argument("--dry-run", action="store_true")
     c.set_defaults(func=cmd_combined_sfm)
     return p

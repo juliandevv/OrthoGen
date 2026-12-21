@@ -1,0 +1,46 @@
+{
+ "tiles": 1301,
+ "measured": 1291,
+ "shift_cm": {
+  "median": 2.0,
+  "p95": 4.65
+ },
+ "systematic_east_north_cm": [
+  -0.39,
+  -0.15
+ ],
+ "fit_scale_ppm": [
+  91.0,
+  242.0
+ ],
+ "fit_rotation_ppm": [
+  -85.0,
+  297.0
+ ],
+ "after_fit_cm": {
+  "median": 0.88,
+  "p95": 3.52
+ },
+ "amplitude_ours_over_odx": {
+  "13.0-26.0 cm": 0.996,
+  "6.5-13.0 cm": 1.035,
+  "4.5-6.5 cm": 1.234,
+  "3.4-4.5 cm": 1.71
+ },
+ "amplitude_ours_over_single_frame": {
+  "13.0-26.0 cm": 0.963,
+  "6.5-13.0 cm": 0.893,
+  "4.5-6.5 cm": 0.901,
+  "3.4-4.5 cm": 0.832
+ },
+ "amplitude_odx_over_single_frame": {
+  "13.0-26.0 cm": 1.015,
+  "6.5-13.0 cm": 0.962,
+  "4.5-6.5 cm": 0.869,
+  "3.4-4.5 cm": 0.612
+ },
+ "area_m2": {
+  "ours": 21325,
+  "odx": 28493
+ }
+}

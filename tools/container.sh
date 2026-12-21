@@ -11,7 +11,7 @@ IMAGE="${ORTHOGEN_IMAGE:-webodm/nodeodx:gpu}"
 SCRIPT="$1"; shift
 
 OPTS=(--rm --user "$(id -u):$(id -g)"
-      -e HOME=/tmp -e PYTHONPYCACHEPREFIX=/tmp/pycache   # non-root: no writable $HOME or /code
+      -e HOME=/tmp -e CPL_TMPDIR=/tmp -e PYTHONPYCACHEPREFIX=/tmp/pycache   # non-root: no writable $HOME or /code (GDAL hole filling needs a temp folder)
       -v "$ROOT":/project -w /project --entrypoint python3)
 GPUS="${ORTHOGEN_GPUS-all}"
 [ -n "$GPUS" ] && OPTS+=(--gpus "$GPUS")

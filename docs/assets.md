@@ -19,6 +19,11 @@ long, start it detached on office (`nohup` or a named container) and check on it
 Office is shared with other projects, and the `harcnav` container is a running
 service. Leave it alone and look at `nvidia-smi` and `free -g` before a heavy job.
 
+**Limit every container's memory.** Office went down on 2026-12-21 while two of our
+containers ran side by side without limits; a coworker reported that Docker had used
+up the memory. Run one heavy job at a time and pass `--memory` and `--memory-swap`
+(the same value, at most 22 GB in total), as the scripts in `analysis/ortho-build/` do.
+
 ## Repo
 
 GitHub `juliandevv/OrthoGen`, **public**.

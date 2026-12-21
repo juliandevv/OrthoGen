@@ -1,0 +1,110 @@
+{
+ "ours": {
+  "tiles": 1162,
+  "Red": {
+   "median": 0.51,
+   "p95": 1.44,
+   "max": 2.0,
+   "unmeasured": 0.002
+  },
+  "Green": {
+   "median": 0.23,
+   "p95": 0.97,
+   "max": 1.8,
+   "unmeasured": 0.0
+  },
+  "NIR": {
+   "median": 0.22,
+   "p95": 0.85,
+   "max": 2.4,
+   "unmeasured": 0.0
+  },
+  "RedEdge": {
+   "median": 0.24,
+   "p95": 0.83,
+   "max": 3.4,
+   "unmeasured": 0.003
+  }
+ },
+ "odx388_lens": {
+  "tiles": 1151,
+  "Red": {
+   "median": 1.98,
+   "p95": 3.66,
+   "max": 4.5,
+   "unmeasured": 0.004
+  },
+  "Green": {
+   "median": 1.99,
+   "p95": 3.93,
+   "max": 4.9,
+   "unmeasured": 0.004
+  },
+  "NIR": {
+   "median": 2.61,
+   "p95": 4.66,
+   "max": 7.1,
+   "unmeasured": 0.014
+  },
+  "RedEdge": {
+   "median": 2.21,
+   "p95": 4.05,
+   "max": 5.0,
+   "unmeasured": 0.009
+  }
+ },
+ "odx388": {
+  "tiles": 1152,
+  "Red": {
+   "median": 2.0,
+   "p95": 3.76,
+   "max": 4.6,
+   "unmeasured": 0.005
+  },
+  "Green": {
+   "median": 1.99,
+   "p95": 3.98,
+   "max": 5.1,
+   "unmeasured": 0.006
+  },
+  "NIR": {
+   "median": 2.64,
+   "p95": 4.78,
+   "max": 6.7,
+   "unmeasured": 0.013
+  },
+  "RedEdge": {
+   "median": 2.25,
+   "p95": 4.11,
+   "max": 5.0,
+   "unmeasured": 0.009
+  }
+ },
+ "odx384_mapfix": {
+  "tiles": 1140,
+  "Red": {
+   "median": 1.98,
+   "p95": 3.65,
+   "max": 4.4,
+   "unmeasured": 0.004
+  },
+  "Green": {
+   "median": 1.97,
+   "p95": 3.95,
+   "max": 4.9,
+   "unmeasured": 0.004
+  },
+  "NIR": {
+   "median": 2.6,
+   "p95": 4.56,
+   "max": 6.2,
+   "unmeasured": 0.02
+  },
+  "RedEdge": {
+   "median": 2.21,
+   "p95": 4.08,
+   "max": 5.1,
+   "unmeasured": 0.01
+  }
+ }
+}
