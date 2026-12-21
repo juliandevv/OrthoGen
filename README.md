@@ -13,6 +13,7 @@ imagery, runs, access).
 | Doc | Contents |
 |---|---|
 | [brief.md](docs/brief.md) | Goal and scope, the M3M camera rig, the test flight |
+| [flight-guide.md](docs/flight-guide.md) | How to fly the M3M for good maps, test flights that would answer our open questions, field checklist |
 
 **Custom pipeline** (`docs/pipeline/`)
 
