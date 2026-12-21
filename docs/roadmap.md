@@ -9,7 +9,8 @@ Status: **done**, **in progress**, **todo**, **parked**. Gates are
 not results.
 
 Everything runs on office against `subset_test` until Phase 4, and is judged
-against the ODX run `combined_prewarp_60_full` ([odx/runs.md](odx/runs.md)).
+against the ODX run `combined_prewarp_60_full` ([odx/runs.md](odx/runs.md)),
+or `combined_prewarp_60_mapfix` for the MS bands.
 
 ## Order
 
@@ -36,9 +37,9 @@ Phase 3 can start on the ODX surface if Phase 1's is late.
 below: cameras, withheld priors and dome or tilt are met. The DSM isn't: it is
 5.7 cm below ODX's, 3.9 cm of it from the solved cameras and about 2 cm from
 ODX's surface not matching its own cameras. Audited independently the same day.
-The user still has to accept the offset or change the gate.
+**The user accepted the offset on 2026-12-21, so this phase is closed.**
 
-**Gate (proposed):** 60/60 cameras in one model; withheld cameras land within
+**Gate (closed 2026-12-21, DSM offset accepted as an exception):** 60/60 cameras in one model; withheld cameras land within
 5 cm of RTK horizontally; DSM within 3 cm of ODX at the median with no visible
 dome or tilt; any larger difference explained.
 

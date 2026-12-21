@@ -6,7 +6,8 @@ on it. Machines, imagery and runs: [assets.md](assets.md). Goal and fixed
 inputs: [brief.md](brief.md).
 
 Last full review: **2026-12-21**. Stage: ODX harness working, custom pipeline
-designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
+designed, Phase 1 (COLMAP geometry) accepted, Phase 2
+(band geometry) measured. Phase 3 not started, waiting for the user's go-ahead.
 
 ## Where things stand
 
@@ -35,7 +36,7 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 
 | Phase ([roadmap.md](roadmap.md)) | Status |
 |---|---|
-| 1 COLMAP geometry against ODX | done 2026-12-21; DSM offset misses the proposed gate, user to decide |
+| 1 COLMAP geometry against ODX | **accepted** 2026-12-21, with the 5.7 cm DSM offset |
 | 2 Band geometry | all bands measured on four flights; 3D rig poses to do |
 | 3 Orthorectify and blend | todo, can start on COLMAP's poses and DSM |
 | 4 Scale and generalise | todo |
@@ -43,16 +44,19 @@ designed, Phase 1 (COLMAP geometry) done, gate waiting for the user.
 
 ## Next actions
 
-1. Accept the 5.7 cm DSM offset from Phase 1, or change the gate (user).
-2. Phase 2, task 2.5: build 3D MS poses, then Phase 3 on COLMAP's cameras and
+**Don't start the next stage until the user says so** (user, 2026-12-21).
+
+1. Phase 2, task 2.5: build 3D MS poses, then Phase 3 on COLMAP's cameras and
    surface.
-3. Agree the gates in the roadmap (user).
+2. Agree the gates for Phases 2 to 5 in the roadmap (user).
 
 ## Decisions
 
 - **2026-12-21: build our own pipeline** (user). COLMAP for geometry, our code
   for band placement, orthorectification and blending. ODX stays as the
   reference, not the product.
+- **2026-12-21: the 5.7 cm DSM offset is accepted** (user), so Phase 1 is closed
+  and COLMAP supplies the geometry. Which height is right stays open (risk 6).
 - **2026-12-21: use COLMAP's cameras and surface together**, never COLMAP cameras
   on ODX's DSM (audit).
 - **2026-12-21: radiometry is parked** (user). Maps stay in raw DN for now.

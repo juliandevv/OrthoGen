@@ -21,12 +21,13 @@ COLMAP's DSM is 5.7 cm below ODX's, nearly uniformly, which misses the proposed
 3 cm gate. About 3.9 cm of that is a small difference in the solved cameras. The
 other 2 cm or so is ODX's surface sitting above what its own cameras see. The
 data can't show which height is right; only surveyed ground points can.
+The user accepted the offset on 2026-12-21.
 
 | Proposed gate | Result | |
 |---|---|---|
 | 60/60 cameras in one model | 60/60, both mappers | met |
 | Withheld cameras within 5 cm of RTK horizontally | median 1.6 cm, max 2.6 cm (60 cameras, 5 folds) | met |
-| DSM within 3 cm of ODX at the median | −5.7 cm | **not met** |
+| DSM within 3 cm of ODX at the median | −5.7 cm | not met, **accepted** by the user 2026-12-21 |
 | No visible dome or tilt | dome 0.1 cm at 50 m, tilt 2.4 cm per 100 m | met |
 | Larger differences explained | 3.9 cm cameras, about 2 cm ODX's surface; why ODX's surface is high isn't known | mostly |
 
