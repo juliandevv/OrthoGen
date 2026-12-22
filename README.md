@@ -42,6 +42,7 @@ imagery, runs, access).
 
 | Path | Contents |
 |---|---|
+| [engine/](engine/run.sh) | **The mapping engine**: one flight folder to RGB and MS maps ([architecture.md](docs/pipeline/architecture.md) → "Running it") |
 | [analysis/band-geometry/](analysis/band-geometry/band_strategies.py) | Phase 2: band matches, fixed transforms, exposure gap, and a second flight in COLMAP, run on office in `work/band_60/`; results in `results/`. `fixed_offset.py` is the first, Green-only test |
 | [analysis/ortho-metric/](analysis/ortho-metric/validate.py) | Tests of `tools/measure_align.py` with known shifts, and the trace of the 6 cm offset to the prewarp; results in `results/` |
 | [analysis/colmap-vs-odx/](analysis/colmap-vs-odx/common.py) | Phase 1 scripts, run on office in `work/colmap_60/`: solves (`01_` to `05_*.sh`), comparisons with ODX, independent bundle adjustment; results in `results/` |

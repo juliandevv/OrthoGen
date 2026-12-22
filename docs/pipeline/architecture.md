@@ -1,8 +1,7 @@
 # Custom pipeline architecture
 
-**Status: design, 2026-12-21. Nothing here is built yet** except ingest, which
-the ODX harness already has. Order of work and gates:
-[roadmap.md](../roadmap.md).
+**Status: stages 1 to 6 are built and run on four flights** (2026-12-22). Results:
+[ortho-vs-odx.md](ortho-vs-odx.md). Order of work and gates: [roadmap.md](../roadmap.md).
 
 ## Why our own
 
@@ -12,27 +11,57 @@ its workaround (our prewarped carriers) resamples the MS twice and leaves the
 blend out of our hands ([band-alignment.md](../odx/band-alignment.md)). We take
 over the stages where that happens and use existing solvers for the rest.
 
+## Running it
+
+**Built 2026-12-21**, in [engine/](../../engine/run.sh). On office, one command takes a flight
+folder to maps:
+
+```bash
+~/Projects/OrthoGen/work/engine_src/run.sh <flight folder> <run name>
+```
+
+`engine_src` is a copy of the repo's `engine/`; copy it again after changing the code.
+
+- Running the same command again resumes a stopped run. `--from <stage>` redoes a stage and
+  everything after it; `--hold` keeps the usual RGB lens instead of solving it.
+- Each step runs in a container with a 14 GB memory limit (`MEM`) and waits its turn on
+  `work/.heavy.lock`, so don't wrap the command in that lock.
+- `--hold` is applied by itself when a flight has no oblique frames, or when the solved focal
+  length is more than 10 px from 3705.
+
+| Output in `work/<run name>/` | Contents |
+|---|---|
+| `rgb.tif` | RGB map, about 1.3 cm at 50 m, plus a transparency band |
+| `ms.tif` | Red, Green, RedEdge, NIR in raw DN, about 2.6 cm, 0 = no data |
+| `mask.tif` | Band 1: 0 nothing, 1 real surface, **2 surface filled in or extended, treat with care**. Band 2: number of frames that see the place |
+| `dsm.tif` | Surface heights |
+| `run.json` | Settings, quality checks, warnings, time and memory per step |
+
 ## Stages
 
 | # | Stage | In → out | Tool |
 |---|---|---|---|
-| 1 | Ingest | Flight folder → captures with poses, RTK σ, intrinsics, nadir/oblique flag | `orthogen/metadata.py` (the flag is new) |
-| 2 | Geometry | RGB, nadir + oblique, with RTK position priors → camera poses and RGB intrinsics | COLMAP |
-| 3 | Band rig | A 3D pose for every MS frame: bands tied to Green once per flight, each capture corrected through Green, 55 ms of travel after RGB ([band-geometry.md](band-geometry.md)) | Our code; COLMAP rigs as an option |
-| 4 | Surface | Poses + RGB, nadir + oblique → dense cloud → DSM | COLMAP dense stereo, our rasteriser |
-| 5 | Orthorectify | Raw band frame + pose + DSM → that frame on the ground grid | Our code |
-| 6 | Blend | Nadir frames on the grid → one mosaic per band | Our code |
-| 7 | Deliver | Mosaics → cloud-optimised GeoTIFF + catalogue entry | GDAL, later Azure |
+| 1 | Ingest | Flight folder → captures with RTK position and σ, start lens, nadir/oblique flag | `ingest.py` |
+| 2 | Geometry | RGB, nadir + oblique, with RTK priors → camera poses and RGB lens. Solved with a fixed lens first, then with the lens free | COLMAP, `priors.py`, `solved.py` |
+| 3 | Surface | Poses + RGB, nadir + oblique → depth maps → DSM | OpenMVS depth maps, fused by `dense.py` |
+| 4 | Band poses | A 3D pose for every MS frame: 53.6 ms of travel after RGB, 28.5 ms rolling shutter, a rotation per capture from Green, each band's rotation, focal length and lens fitted per flight ([band-geometry.md](band-geometry.md)) | `bands.py`, `rig.py` |
+| 5 | Map | Each map pixel → surface point → sampled once in every nadir frame that sees it → average weighted by cos(angle)^60. Frames where a tree or roof hides the point are left out. The four MS bands share one set of frames and weights | `ortho.py` |
+| 6 | Checks | Agreement between overlapping frames, band shift against RGB, focal length warning | `qa.py` |
+| 7 | Deliver | Cloud-optimised GeoTIFF and catalogue entry | todo |
 
-Radiometric calibration will slot in between 1 and 5, on raw pixels. It is
-parked, so stages 5 and 6 carry raw DN and must not assume otherwise.
+**OpenMVS replaced COLMAP for dense stereo** (measured 2026-12-21 on the test block): 56 s instead
+of 28 min, with the surface 0.6 cm lower at the median and 1.3 cm spread. OpenMVS's own fusion
+used over 13 GB on 60 frames, so ours is used.
+
+Radiometric calibration will slot in before stage 5, on raw pixels. It is parked, so the maps
+carry raw DN.
 
 ## Rules the design follows
 
 - **RGB drives geometry.** It has four times the MS pixels and reconstructed
   far better in ODX ([runs.md](../odx/runs.md)).
 - **Oblique frames shape the surface and nothing else** (user, 2026-12-21).
-  They go into stages 2 and 4 and are left out of 3, 5 and 6.
+  They go into stages 2 and 3 and are left out of 4 and 5.
 - **Each MS pixel is resampled once**, from the raw frame to the ground grid at
   the band's native GSD (about 2.6 cm). RGB is made at about 1.3 cm on a grid
   that nests with it.
