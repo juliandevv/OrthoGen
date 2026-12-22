@@ -29,7 +29,7 @@ maps cover. Ours is run `audit_60fix`; ODX is 3.8.8 with the lens held
 | 3.4–4.5 cm | 84 % | 61 % |
 | Area, RGB | 24,476 m² | 28,493 m² |
 | Area, all bands | 20,133 m² | 26,706 m², part of it smeared fill |
-| Processing time | 4 min | 6.5 min, plus staging |
+| Processing time | 4.5 min | 6.5 min, plus staging |
 
 - One MS pixel is 2.6 cm. ODX 3.8.4 (`mapfix`) gives the same band errors as 3.8.8.
 - **Detail** is RGB amplitude at each feature size against one raw frame. It can include noise.
@@ -46,9 +46,9 @@ ODX's route resamples MS twice.
 
 | Flight | Captures (oblique) | Run | Bands on RGB, p95 per band | Own frames agree, median / p95 | Time |
 |---|---|---|---|---|---|
-| Test block, 50 m | 60 (7) | `audit_60fix` | 0.6–0.9 cm | 1.1 / 1.9 cm | 4 min |
-| `202609021031_006`, 50 m, trees and buildings | 70 (9) | `audit_s2fix` | 1.3–1.7 cm | 1.0 / 2.3 cm | 5 min |
-| `202609231530_002`, 54 m, 11 ha | 355 (36) | `audit_355fix` | 0.7–1.0 cm | 1.0 / 1.6 cm | 31 min |
+| Test block, 50 m | 60 (7) | `audit_60fix` | 0.6–0.9 cm | 1.1 / 1.9 cm | 4.5 min |
+| `202609021031_006`, 50 m, trees and buildings | 70 (9) | `audit_s2fix` | 1.3–1.7 cm | 1.0 / 2.3 cm | 5.6 min |
+| `202609231530_002`, 54 m, 11 ha | 355 (36) | `audit_355fix` | 0.7–1.0 cm | 1.0 / 1.6 cm | 30 min |
 | `202609231508_001`, 54 m, 13 ha | 386 (0) | `audit_386fix` | 1.3–1.5 cm | 1.0 / 1.6 cm | 32 min |
 | `202609020956_002`, 150 m, 13.5 m/s, 36 ha | 154 (15) | `audit_150fix` | 3.6–3.8 cm | 3.2 / 7.8 cm | not timed |
 

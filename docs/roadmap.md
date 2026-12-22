@@ -19,7 +19,8 @@ time, because its metric can be tested on the ODX orthos that already exist.
 Phase 3 can start on the ODX surface if Phase 1's is late.
 
 **As of 2026-12-22**, Phases 1 to 3 are done, Phase 4 lacks only ground points, and Phase 5 has its one
-command. Next in line: ground points, then radiometry.
+command. Next in line: Phase 6 (speed, memory and large maps), starting with GLOMAP. Ground points
+(4.4) wait for a flight, and radiometry is parked.
 
 ## Phase 1: COLMAP geometry against ODX
 
@@ -104,6 +105,47 @@ same field agree to about 4 cm. Absolute accuracy (4.4) is open.
 | 5.2 | Cloud-optimised GeoTIFFs with a STAC catalogue in Azure Blob storage | todo |
 | 5.3 | Run the same container on an Azure GPU machine, for when office is busy | todo |
 | 5.4 | Tile server or Planetary Computer Pro, if browsing needs one | todo |
+
+## Phase 6: speed, memory and large maps
+
+*Question: can the engine map thousands of captures on office without running out of memory or
+leaving visible seams?* Added 2026-12-22 (user).
+
+Where it stands (measured 2026-12-21 on office, 14 GB limit per container; times from the `eng_*`
+runs, memory the higher of `eng_*` and `audit_*fix`):
+
+| Step | 60 captures | 355 | 386 (no obliques) | Peak memory |
+|---|---|---|---|---|
+| COLMAP features and matching | 18 s | 71 s | 70 s | 1.1 GB, and nearly all 16 GB of the GPU |
+| COLMAP solve | 28 s | 457 s | 333 s | 2.7 GB |
+| Dense stereo | 55 s | 340 s | 371 s | 7 GB |
+| Surface from depth maps | 25 s | 157 s | 154 s | **13.7 GB** |
+| Band matching | 57 s | 284 s | 339 s | 12.2 GB at every flight size |
+| Orthophoto | 42 s | 275 s | 415 s | 12.5 GB |
+| Quality check | 32 s | 125 s | 135 s | 6.4 GB |
+
+- **The solve grows fastest:** 6 times the captures took 16 times as long. The other steps grow about
+  in line with the captures or slower, apart from the orthophoto on the 386-capture flight.
+- **At 386 captures the solve is only 18 % of the time**, so a faster solver saves little there. It
+  should matter at thousands.
+- **Memory runs out in our own steps, not in COLMAP.** The surface step holds the whole map in memory.
+
+| # | Task | Status |
+|---|---|---|
+| 6.1 | Test sets: the 355 and 386-capture flights alone, then solved together (741), then a real flight set of 1000 or more captures, to be found or flown | todo |
+| 6.2 | GLOMAP against the current solver on those sets: time, memory, cameras solved, focal length, withheld RTK, surface height. It is COLMAP's `global_mapper`, already in our pinned image. It takes no RTK, so `pose_prior_mapper` has to follow it. On the test block both gave the same cameras in the same time ([pipeline/colmap-vs-odx.md](pipeline/colmap-vs-odx.md) → "Cameras") | todo |
+| 6.3 | Take several flight folders as one map. A large field needs several batteries, and each flight needs its own band fit | todo |
+| 6.4 | Surface step: write the map block by block instead of holding it in memory | todo |
+| 6.5 | Split and seam, first way: one solve for the whole field, then surface and orthophoto in overlapping parts. All parts share the same cameras, so seams should not show | todo |
+| 6.6 | Split and seam, second way: solve each part separately, line parts up on shared frames and RTK, blend across the overlap. Only if one solve gets too slow or too big, because parts can then disagree. Two flights of one field differed by about 4 cm | todo |
+| 6.7 | Seam test: run one flight whole and in parts, then compare position, height, bands and brightness across the seams, by numbers and by eye | todo |
+| 6.8 | Speed: profile band matching, orthophoto and stereo, which are 59 % of the time at 386 captures. Try the GPU for the first two | todo |
+
+Order: 6.1 and 6.2 first, since they decide between 6.5 and 6.6. 6.4 is needed either way.
+
+**Gate (proposed):** 1000 captures run unattended within 14 GB; time per capture no higher than at 386
+(5 s); the split map within 1 RGB pixel (1.3 cm) of the unsplit one at p95, with no seam visible;
+bands still meet the Phase 3 gate.
 
 ## Parked
 

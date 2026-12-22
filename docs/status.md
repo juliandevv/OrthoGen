@@ -12,7 +12,7 @@ folder to maps, run on five flights and audited. Waiting on: ground points, and 
 
 - **The engine works** ([pipeline/architecture.md](pipeline/architecture.md) → "Running it"). It
   makes an RGB map, a 4-band MS map in raw DN, a surface model and a quality report. 60 captures
-  take 4 min on office, 386 take 32 min.
+  take 4.5 min on office, COLMAP and checks included, 386 take 32 min.
 - **Bands sit on the RGB within one MS pixel** (p95) on all five flights: 0.6–0.9 cm on the test
   block, up to 1.7 cm on the others at 50 m, 3.8 cm at 150 m. ODX gives 3.6–4.6 cm on the test block
   ([pipeline/ortho-vs-odx.md](pipeline/ortho-vs-odx.md)).
@@ -32,6 +32,7 @@ folder to maps, run on five flights and audited. Waiting on: ground points, and 
 | 3 Orthorectify and blend | done; band and fine-detail targets met, coverage not |
 | 4 Scale and generalise | done for flights up to 386 captures; ground points to do |
 | 5 Package and store | one command done; cloud storage to do |
+| 6 Speed, memory and large maps | planned 2026-12-22, not started |
 
 ## Next actions
 
@@ -39,8 +40,10 @@ folder to maps, run on five flights and audited. Waiting on: ground points, and 
    priority order"). Nothing else can settle absolute position and height (user).
 2. Decide whether to pick up **radiometry**. It is the next thing standing between these maps and a
    nitrogen map (user).
-3. Agree the gates for Phases 2 to 5, and whether less coverage than ODX is acceptable (user).
-4. Engine: mark or cut smeared edges, and look at crowns.
+3. Agree the gates for Phases 2 to 6, and whether less coverage than ODX is acceptable (user).
+4. **Large maps** (user, 2026-12-22): test GLOMAP on large sets, then splitting and seaming
+   ([roadmap.md](roadmap.md) → "Phase 6").
+5. Engine: mark or cut smeared edges, and look at crowns.
 
 ## Decisions
 
@@ -83,7 +86,7 @@ folder to maps, run on five flights and audited. Waiting on: ground points, and 
    Cause unknown. The engine fits both, but needs enough matches to do so.
 5. **Band alignment around trees is weak**, and the mask doesn't flag every bad pixel.
 6. **Memory is close to the limit on large flights:** the surface step reached 13.7 of 14 GB on 355
-   captures. Flights over about 400 captures are untested.
+   captures. Flights over about 400 captures are untested. Roadmap Phase 6 is for this.
 7. **The office COLMAP image is a development build** (4.3.0.dev0), pinned by digest. Repeat the
    Phase 1 solve before changing it.
 8. **The full 391-capture test flight is missing** ([assets.md](assets.md) → "Imagery"). Other flights

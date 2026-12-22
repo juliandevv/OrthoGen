@@ -80,6 +80,7 @@ its settings.
 | `combined_prewarp_60_odx388`, `combined_prewarp_60_odx388_lens` | | ODX 3.8.8, as solved (wrong focal length) and with the lens held. Compare with the second ([runs.md](odx/runs.md) → "ODX 3.8.8") |
 | `ortho_60` | | Our first orthophotos (`p60b`), superseded by the engine's runs |
 | `audit_60fix`, `audit_s2fix`, `audit_355fix`, `audit_386fix`, `audit_150fix` | 0.6–3 GB each | **The engine's current maps** of five flights ([ortho-vs-odx.md](pipeline/ortho-vs-odx.md)). Results in each `run.json` |
+| `orthos` | 23 GB | **Start here to look at the maps.** Copies of the current maps of all five flights (`ours_*`: RGB, MS, DSM, mask) and the test block's five ODX orthophotos (`odx*`), ready for QGIS. Not updated by new runs |
 | `eng_*`, `rs_*`, `final_*`, `audit_60`, `audit_150`, `audit_355h`, `fus_*` | about 25 GB | Earlier engine runs and before/after tests. `audit_355h` holds the focal length. Safe to delete once nobody needs the comparisons |
 | `engine_src` | small | Copy of the repo's `engine/`, the one to run |
 | `rigba_60` | 1.2 GB | Rolling-shutter and joint-adjustment study, with COLMAP solves of two more flights |
