@@ -47,6 +47,7 @@ imagery, runs, access).
 | [analysis/ortho-metric/](analysis/ortho-metric/validate.py) | Tests of `tools/measure_align.py` with known shifts, and the trace of the 6 cm offset to the prewarp; results in `results/` |
 | [analysis/colmap-vs-odx/](analysis/colmap-vs-odx/common.py) | Phase 1 scripts, run on office in `work/colmap_60/`: solves (`01_` to `05_*.sh`), comparisons with ODX, independent bundle adjustment; results in `results/` |
 | [analysis/ortho-build/](analysis/ortho-build/ortho.py) | Phases 2.5 and 3: 3D band poses, our orthophoto, and every comparison with ODX, run on office in `work/ortho_60/`; results in `results/` |
+| [analysis/engine-audit/](analysis/engine-audit/bands_check.py) | Independent audit of the engine: band shifts with a second matcher, ODX comparison, repeat flights, surface height; results in `results/` |
 | [analysis/rig-ba/](analysis/rig-ba/RESULT.md) | Rolling shutter and joint bundle adjustment on four flights, run on office in `work/rigba_60/`; write-up in `RESULT.md` |
 | `orthogen/`, `orthogen.sh`, `orthogen.bat` | The ODX harness ([harness.md](docs/odx/harness.md)) |
 | `tools/container.sh`, `tools/inspect.sh`, `tools/inspect.bat` | Run a project script, or the cross-band inspection tool, on the ODX Python |

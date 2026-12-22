@@ -48,18 +48,20 @@ def preview():
 if __name__ == "__main__":
     S = Surface(.05); rng = np.random.default_rng(0)
     with rasterio.open(W/"mask.tif") as d: k = 64; m = d.read(1, out_shape=(d.height//k, d.width//k)); T = d.transform
+    under = np.zeros(m.shape, np.uint8); [cv2.circle(under, (int((u[0]-T.c)/T.a/k), int((T.f-u[1])/T.a/k)), int(.3*F["height"]/T.a/k), 1, -1) for u in FR.to_utm(np.array([v[1] for v in shots.values()]))]; cover = float((m[under > 0] > 0).mean())      # each frame sees this circle well
     ij = np.argwhere(m == 1); ij = ij[rng.permutation(len(ij))[:300]]; PT = [(T.c+(j+.5)*k*T.a, T.f+(i+.5)*k*T.e) for i, j in ij]
     with rasterio.open(W/"rgb.tif") as d: XY = [(x, y) for y in range(0, d.height-256, 300) for x in range(0, d.width-256, 300)]; al = cv2.resize(d.read(4, out_shape=(d.height//32, d.width//32)), (d.width//8, d.height//8), interpolation=cv2.INTER_NEAREST)
     XY = [p for p in XY if al[(p[1]+128)//8, (p[0]+128)//8]]; XY = [XY[i] for i in rng.permutation(len(XY))[:2500]]
     with Pool(12) as p: A = np.array(p.map(agree, PT, chunksize=4)); B = [b for b in p.map(tile, XY, chunksize=16) if b]
-    ok = A[:, 4] > 0; q = {}; rough = A[:, 2] > 1.
+    ok = A[:, 4] > 0; q = dict(ms_cover_under_cameras=round(cover, 4)); rough = A[:, 2] > 1.
     q["frames_agree"] = dict(places=len(A), matched=int(ok.sum()), shift_cm=st(A[ok, 5]), height_error_cm_5_50_95=np.percentile(A[ok, 6], (5, 50, 95)).round(1), flat_ground_shift_cm=st(A[ok & ~rough, 5]), relief_over_1m_shift_cm=st(A[ok & rough, 5]), relief_places=int(rough.sum()), relief_matched=int((ok & rough).sum()))
     V, rel, far = np.array([b[0] for b in B], float), np.array([b[1] for b in B]), np.array([b[2] for b in B]); flat = (rel < 1) & (far < .4); kinds = dict(all=flat | True, flat_ground=flat, relief_or_filled_surface=~flat)
     def bands(k): return {b: dict(unmeasured=int((V[k, i, 2] == 0).sum()), shift_cm=st(np.hypot(*(v := V[k & (V[:, i, 2] > 0), i, :2]).T)), mean_east_north_cm=np.median(v, 0).round(2) if len(v) else None) for i, b in enumerate(BANDS)}
     q["bands_on_rgb"] = {n: dict(tiles=int(k.sum()), **bands(k)) for n, k in kinds.items()}
     s, o, r = load("solve.json")["stats"], load("ortho.json"), load("rig.json"); preview(); f = q["frames_agree"]; ms_cm = 100*F["height"]/F["cams"]["G"]["fx"]
     checks = dict(all_nadir_solved=not s["nadir_lost"], focal_within_5px_of_usual=abs(s["focal_minus_usual_px"]) <= 5, cameras_on_rtk=max(np.abs(s["camera_minus_rtk_cm"]["mean"])) < 2 and max(s["camera_minus_rtk_cm"]["std"]) < 3, frames_agree_within_2_px=f["shift_cm"].get("median", 99) < 2*cm,
-        surface_matches_cameras=abs(f["height_error_cm_5_50_95"][1]) < 3, bands_within_1_ms_px_p95_on_flat_ground=all(v["shift_cm"].get("p95", 99) < ms_cm for v in (q["bands_on_rgb"]["flat_ground"][b] for b in BANDS)), every_capture_has_own_ms_pose=not r["weak"])
+        surface_matches_cameras=abs(f["height_error_cm_5_50_95"][1]) < 3, bands_within_1_ms_px_p95_on_flat_ground=all(v["shift_cm"].get("p95", 99) < ms_cm for v in (q["bands_on_rgb"]["flat_ground"][b] for b in BANDS)), every_capture_has_own_ms_pose=not r["weak"],
+        focal_solved_on_this_flight=not s["focal_held"], enough_places_measured=f["matched"] >= .5*f["places"] and all(v["unmeasured"] <= .4*q["bands_on_rgb"]["flat_ground"]["tiles"] for v in (q["bands_on_rgb"]["flat_ground"][b] for b in BANDS)), ms_map_covers_98_pct_under_cameras=q["ms_cover_under_cameras"] >= .98)
     q["checks"] = {k: bool(v) for k, v in checks.items()}; dump(q, "qa.json"); t = [json.loads(p.read_text()) for p in sorted((W/"logs").glob("*.json"), key=lambda p: p.stat().st_mtime)]
     dump(dict(flight=dict(captures=len(CAP), oblique=sum(c["oblique"] for c in CAP.values()), without_fixed_rtk=sum(not c["fixed"] for c in CAP.values()), height_m=F["height"], epsg=F["epsg"]), solve=s, surface=load("dsm.json"), ms_poses=dict(held_out_cm=r["held_out_cm"], lens_terms_refitted=r["lens_terms"], captures_on_mean_rotation=r["weak"]), ortho=o, **q,
         stages=t, wall_min=round(sum(v["wall_s"] for v in t)/60, 1), peak_ram_mib=max(v["peak_ram_mib"] for v in t)), "run.json"); print(json.dumps(q, indent=1, default=lambda a: np.asarray(a).tolist()))

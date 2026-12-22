@@ -28,7 +28,9 @@ class Cache:
             if f: s.d.move_to_end(path); mine = False
             else: f = s.d[path] = Future(); mine = True; s.reads += 1
         if mine:
-            a = cv2.cvtColor(cv2.imread(str(DATA/path)), cv2.COLOR_BGR2RGB) if path.endswith("JPG") else gray(DATA/path)
+            try:
+                a = gray(DATA/path); assert a is not None, f"cannot read {path}"; a = cv2.cvtColor(a, cv2.COLOR_BGR2RGB) if path.endswith("JPG") else a
+            except BaseException as x: f.set_exception(x); raise                 # or threads waiting for this frame hang for ever
             f.set_result(a)
             with s.l:
                 s.used += a.nbytes

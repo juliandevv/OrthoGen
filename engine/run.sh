@@ -13,7 +13,9 @@ COLMAP=colmap/colmap@sha256:4ffca49467bed9f1aef6944c5822d3da3b9257b3253fb4f0e22c
 TOOLS=webodm/nodeodx@sha256:fe0d62e7f80f946189b9c5de147ad3bef1d48451bece974ee6646c0a284736df        # Python, GDAL, OpenCV and OpenMVS; ODX itself is not used
 STAGES=(ingest features pairs match solve dense dsm bands rig ortho qa); MEM=${MEM:-14g}; DENSE_PX=${DENSE_PX:-2640}
 [ -e "$W" ] && [ ! -e "$W/.engine" ] && { echo "$W exists and isn't an engine run"; exit 2; }
-mkdir -p "$W/logs"; touch "$W/.engine"
+[ -d "$SRC" ] || { echo "no flight folder $SRC"; exit 2; }          # or Docker would make an empty one
+if [ -s "$W/.engine" ] && [ "$(cat "$W/.engine")" != "$SRC" ]; then echo "$W was made from another flight folder: use a new run name"; exit 2; fi
+mkdir -p "$W/logs"; echo "$SRC" > "$W/.engine"
 if [ -n "$FROM" ]; then hit=0; for s in "${STAGES[@]}"; do [ "$s" = "$FROM" ] && hit=1; [ $hit = 1 ] && rm -f "$W/logs/$s.done"; done; [ $hit = 1 ] || { echo "no stage $FROM"; exit 2; }; fi
 box() { # box <image> <step name> <command...>
   local img=$1 n=$2; shift 2
@@ -50,4 +52,4 @@ for s in "${STAGES[@]}"; do
   if [ ! -e "$W/logs/$s.done" ]; then echo "$(date +%T) $s"; set +e; ( set -e; "s_$s" ); r=$?; set -e; [ $r = 0 ] || { echo "FAILED in $s, see $W/logs/"; f=$(ls -t "$W/logs/"*.log | head -1); tail -c 2000 "$f" | tr '\r' '\n' | tail -n 20; exit 1; }; touch "$W/logs/$s.done"; fi
   [ "$s" = "$TO" ] && exit 0
 done
-echo "$(date +%T) done: $W"
+echo "$(date +%T) done: $W"; BAD=$(grep -o '"[a-z0-9_]*": false' "$W/qa.json" | tr -d '":' | awk '{print $1}') || true; [ -z "$BAD" ] || { echo "WARNING: failed checks, look at $W/qa.json before using the map:"; echo "$BAD"; }

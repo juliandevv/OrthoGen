@@ -1,0 +1,137 @@
+{
+ "eng_386 minus rs_355": {
+  "tiles": 339,
+  "matched": 329,
+  "horizontal": {
+   "n": 329,
+   "median": 3.92,
+   "p95": 7.05,
+   "max": 11.6
+  },
+  "median_east_north": [
+   -1.0,
+   2.7
+  ],
+  "horizontal_after_affine": {
+   "n": 329,
+   "median": 2.67,
+   "p95": 6.09,
+   "max": 9.8
+  },
+  "affine_ppm": [
+   [
+    173.0,
+    -119.0
+   ],
+   [
+    170.0,
+    40.0
+   ]
+  ],
+  "height_tiles": 299,
+  "height_5_50_95": [
+   -0.6,
+   4.7,
+   17.2
+  ],
+  "height_tilt_cm_per_100m": [
+   4.0,
+   0.5
+  ],
+  "height_after_tilt_5_50_95": [
+   -3.8,
+   0.2,
+   5.0
+  ]
+ },
+ "eng_386 minus audit_355h": {
+  "tiles": 340,
+  "matched": 330,
+  "horizontal": {
+   "n": 330,
+   "median": 3.95,
+   "p95": 6.92,
+   "max": 11.7
+  },
+  "median_east_north": [
+   -0.3,
+   2.8
+  ],
+  "horizontal_after_affine": {
+   "n": 330,
+   "median": 2.77,
+   "p95": 6.72,
+   "max": 11.8
+  },
+  "affine_ppm": [
+   [
+    168.0,
+    -129.0
+   ],
+   [
+    174.0,
+    -21.0
+   ]
+  ],
+  "height_tiles": 298,
+  "height_5_50_95": [
+   -6.3,
+   -0.3,
+   9.4
+  ],
+  "height_tilt_cm_per_100m": [
+   5.1,
+   2.3
+  ],
+  "height_after_tilt_5_50_95": [
+   -4.5,
+   -0.0,
+   4.8
+  ]
+ },
+ "audit_355h minus rs_355": {
+  "tiles": 831,
+  "matched": 830,
+  "horizontal": {
+   "n": 830,
+   "median": 1.46,
+   "p95": 2.58,
+   "max": 3.4
+  },
+  "median_east_north": [
+   -0.6,
+   -0.7
+  ],
+  "horizontal_after_affine": {
+   "n": 830,
+   "median": 0.75,
+   "p95": 1.7,
+   "max": 4.4
+  },
+  "affine_ppm": [
+   [
+    3.0,
+    -30.0
+   ],
+   [
+    -9.0,
+    33.0
+   ]
+  ],
+  "height_tiles": 636,
+  "height_5_50_95": [
+   2.1,
+   4.9,
+   7.8
+  ],
+  "height_tilt_cm_per_100m": [
+   -1.2,
+   -1.7
+  ],
+  "height_after_tilt_5_50_95": [
+   -2.0,
+   0.1,
+   2.3
+  ]
+ }
+}
