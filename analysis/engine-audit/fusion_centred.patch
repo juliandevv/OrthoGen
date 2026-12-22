@@ -1,0 +1,23 @@
+diff --git a/engine/dense.py b/engine/dense.py
+index 5ebbc49..047e773 100644
+--- a/engine/dense.py
++++ b/engine/dense.py
+@@ -21,14 +21,16 @@ def one(p):
+     K, R, C, d = dmap(p); v, u = np.nonzero(d > 0); d = d[v, u].astype(float); X = np.stack([(u-K[0, 2])/K[0, 0]*d, (v-K[1, 2])/K[1, 1]*d, d], -1) @ R + C
+     X = X[np.abs(X[:, :2]-c0[:2]).max(1) < FAR]; P = T(X); i, j = np.floor((Y0-P[:, 1])/g).astype(np.int64), np.floor((P[:, 0]-X0)/g).astype(np.int64); z = P[:, 2]-BASE; k = (i >= 0) & (j >= 0) & (i < H) & (j < Wd) & (np.abs(z) < 80)
+     if not k.any(): return None
+-    i, j, z = i[k], j[k], z[k]; a, b = i.min(), j.min(); h, w = i.max()-a+1, j.max()-b+1; r = np.full(h*w, -np.inf, np.float32); np.maximum.at(r, (i-a)*w+j-b, np.float32(z)); f = p.with_suffix(.npy); np.save(f, r.reshape(h, w)); return f, int(a), int(b), int(h), int(w)
++    i, j, z = i[k], j[k], z[k]; a, b = i.min(), j.min(); h, w = i.max()-a+1, j.max()-b+1; q_ = (i-a)*w+j-b; hi = np.full(h*w, -np.inf, np.float32); np.maximum.at(hi, q_, np.float32(z)); t = z > hi[q_]-.1; n_ = np.bincount(q_[t], minlength=h*w); r = np.where(n_ > 0, np.bincount(q_[t], z[t], h*w)/np.maximum(n_, 1), -np.inf).astype(np.float32); f = p.with_suffix(.npy); np.save(f, r.reshape(h, w)); return f, int(a), int(b), int(h), int(w)
+ 
+ def level(z, tol, many):
+     z: (maps, h, w) heights, -inf where a map has none. -> the mean of what lies within tol below the highest level that enough maps
+     agree on: `many` maps where 5 or more see the cell, else 2. NaN where none do. One map's stray points never make surface.
+     z = np.sort(z, 0)[::-1]; n, h, w = z.shape; seen = np.isfinite(z).sum(0); y = np.concatenate([z, np.full((many-1, h, w), -np.inf, np.float32)])
+     with np.errstate(invalid=ignore): ok = np.where(seen >= 5, y[:n]-y[many-1:n+many-1] < tol, y[:n]-y[1:n+1] < tol)
+-    top = np.take_along_axis(z, ok.argmax(0)[None], 0)[0]; near = (z <= top) & (z > top-tol); return np.where(ok.any(0), np.where(near, z, 0).sum(0)/np.maximum(near.sum(0), 1), np.nan).astype(np.float32)
++    top = np.take_along_axis(z, ok.argmax(0)[None], 0)[0]; m = top
++    for _ in range(3): near = np.abs(z-m) < tol; m = np.where(near, z, 0).sum(0)/np.maximum(near.sum(0), 1)          # centred on the agreeing maps, not on the highest of them
++    return np.where(ok.any(0), m, np.nan).astype(np.float32)
+ 
+ def block(q, m=8):
+     All depth maps over one block of cells: 3 maps within 10 cm. Tree crowns rarely agree that well, so gaps take 2 maps within 40 cm,

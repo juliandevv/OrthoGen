@@ -1,6 +1,6 @@
 # Custom pipeline architecture
 
-**Status: stages 1 to 6 are built and run on four flights** (2026-12-22). Results:
+**Status: stages 1 to 6 are built and run on five flights** (2026-12-22). Results:
 [ortho-vs-odx.md](ortho-vs-odx.md). Order of work and gates: [roadmap.md](../roadmap.md).
 
 ## Why our own

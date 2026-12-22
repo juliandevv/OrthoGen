@@ -66,9 +66,11 @@ cells per flight), so its figures are the least certain. Scripts and results:
    tree crowns are off by 4 px or more, even with a free homography per capture.
    A homography is exact for one plane only.
 
-**For the pipeline (proposed):** give each MS frame a real 3D pose and project it
-onto the surface model. Fit the bands to Green once per flight, and correct each
-capture through Green.
+**In the engine:** each MS frame has a real 3D pose and is projected onto the surface
+model. Bands are fitted to Green once per flight, each capture is corrected through
+Green, and each band gets a small extra turn per capture (up to about 0.05°), because the
+bands drift against each other during a flight. That took held-out RedEdge at 150 m from 9.3
+to 4.1 cm.
 
 ## The exposure gap is about 55 ms, not 27
 
@@ -93,8 +95,8 @@ speed), so the slope rests on a handful of frames per flight.
 
 ## Rolling shutter
 
-**Measured 2026-12-21** on the same four flights, scored on matches and not yet on a
-finished map. Method, all tables and code: [RESULT.md](../../analysis/rig-ba/RESULT.md).
+**Measured 2026-12-21** on the same four flights, scored on matches. On finished maps it
+halved the error on the flight with trees ([ortho-vs-odx.md](ortho-vs-odx.md)). Method, all tables and code: [RESULT.md](../../analysis/rig-ba/RESULT.md).
 
 - **The MS cameras read out top to bottom in 28.5 ± 3 ms**, top row first in the direction
   of flight. RGB has no such effect (0.6 ms or less).

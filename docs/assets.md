@@ -30,7 +30,7 @@ GitHub `juliandevv/OrthoGen`, **public**.
 
 | Where | Branch |
 |---|---|
-| office `~/Projects/OrthoGen` | `linux_harness` |
+| office `~/Projects/OrthoGen` | `linux_harness` (the engine runs from `work/engine_src`) |
 | Laptop `C:\Users\devrj\OneDrive - Haggerty Creek Ltd\1-Projects\OrthoGen` | `custom-pipeline`, cut from `linux_harness` 2026-12-21 |
 
 `linux_harness` is one commit ahead of `master` and isn't merged.
@@ -78,7 +78,10 @@ its settings.
 | `metric_60`, `mapfix_src` | small | Ortho metric validation, and the code copy the fixed run used |
 | `band_60` | 1.7 GB | Phase 2: band matches on four flights, and COLMAP solves of a second flight with Green as a free camera (`site2/sparse/rig/0`) |
 | `combined_prewarp_60_odx388`, `combined_prewarp_60_odx388_lens` | | ODX 3.8.8, as solved (wrong focal length) and with the lens held. Compare with the second ([runs.md](odx/runs.md) → "ODX 3.8.8") |
-| `ortho_60` | | Our orthophotos: `p60b` is the best map of the test block, `rig9.json` its band poses. Older maps beside it are superseded |
+| `ortho_60` | | Our first orthophotos (`p60b`), superseded by the engine's runs |
+| `audit_60fix`, `audit_s2fix`, `audit_355fix`, `audit_386fix`, `audit_150fix` | 0.6–3 GB each | **The engine's current maps** of five flights ([ortho-vs-odx.md](pipeline/ortho-vs-odx.md)). Results in each `run.json` |
+| `eng_*`, `rs_*`, `final_*`, `audit_60`, `audit_150`, `audit_355h`, `fus_*` | about 25 GB | Earlier engine runs and before/after tests. `audit_355h` holds the focal length. Safe to delete once nobody needs the comparisons |
+| `engine_src` | small | Copy of the repo's `engine/`, the one to run |
 | `rigba_60` | 1.2 GB | Rolling-shutter and joint-adjustment study, with COLMAP solves of two more flights |
 | `audit_60` | 6.1 GB | Audit of Phase 1: scripts, logs and extra solves |
 | `smoke_linux_10` | 3.3 GB | 10-capture smoke test |

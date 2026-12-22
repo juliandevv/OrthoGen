@@ -18,6 +18,7 @@ Use an Area Route with **Ortho Collection** in DJI Pilot 2.
 | Speed | 4.5 m/s at 50 m | MS shoots at most [every 2 s](https://enterprise.dji.com/mavic-3-m/specs) (**R**), so 80 % front overlap allows about 0.09 × height in m/s. MS also fires about 55 ms after RGB, a 25 cm shift at this speed (**M**, [band geometry](pipeline/band-geometry.md)). DJI's advice to [fly at 15 m/s](https://fh.dji.com/user-manual/en/flight-route-library/edit-area-flight-routes.html) is for quick coverage, not for this |
 | Oblique pass | **Elevation Optimization on**, every flight. Check the last frames are tilted | Without obliques our ground came out 2–3 m wrong. One frame removes the metre error, 5–7 tighten it (**M**, [COLMAP against ODX](pipeline/colmap-vs-odx.md)) |
 | Gimbal | −90° for the map | Obliques are for the surface model only |
+| Area | One flight line and a few captures past the field on every side | Our maps are weakest in the outer few metres, and trees there smear (**M**, [results](pipeline/ortho-vs-odx.md)) |
 | Terrain Follow | On if the field isn't flat | Keeps pixel size and overlap even (**P**) |
 | RTK | Fixed before takeoff and to the end. Same base or network and same mount point each time | Every frame we use has a fix. A new base can shift the whole map (**P**) |
 | Sun | At least 30° high, near solar noon | [DJI's minimum](https://enterprise.dji.com/mavic-3-m/faq) (**R**). At our latitude that leaves about 2 hours a day in early November and none by mid-November (calculated), so fly clover early |
@@ -97,7 +98,7 @@ standard (ASPRS) asks for [at least 30 checkpoints](https://www.fgdc.gov/ngac/me
 
 **Why this comes first.** On 2026-12-21, ODX 3.8.8 solved a focal length of 3470 px
 instead of about 3705 on our test block and put the ground 3.3 m off, while its
-cameras still matched RTK to 1 cm (**M**). A few checkpoints would have caught it.
+cameras still matched RTK to 1 cm (**M**, [run log](odx/runs.md)). A few checkpoints would have caught it.
 In a [Phantom 4 RTK study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7219658), one
 ground point cut a 14 cm height error to about 2 cm (**R**).
 
@@ -112,11 +113,12 @@ between flights. A calibration held for 7 days put the ground within 3.4 cm
 tripled the height error](https://isprs-archives.copernicus.org/articles/XLVIII-2-W11-2025/103/2025/)
 (**R**). Until this is settled, fly the oblique pass every time.
 
-### 3. A full-size field (one normal job)
+### 3. A full-size field with ground points (one normal job)
 
 Fly the standard settings over a whole field with 5 ground points and keep every
-file. **Settles:** whether the pipeline holds beyond 60 captures. Our full test
-flight of 391 captures is missing, so check old cards for it first.
+file. The pipeline already runs on 386 captures. **Settles:** whether accuracy holds
+across a whole field. Two flights of one field on the same day differed by about 4 cm, with a
+tilt of about 4 cm per 100 m ([results](pipeline/ortho-vs-odx.md)), and only ground points can say which is right.
 
 ### 4. Plant samples for nitrogen (half a day plus lab time)
 
@@ -164,5 +166,5 @@ NDVI stopped responding at about 81 kg N/ha and NDRE at about 139 (**R**).
 - The wind limit, target size, repeat interval and sample count are judgement, not
   results.
 - MS rolling shutter matters: the M3M study saw 15–30 cm horizontal errors when it wasn't
-  corrected and about 5 cm or less when it was (**R**, same paper). We haven't
-  measured it separately from the 55 ms gap. Flight D is meant to.
+  corrected (**R**, same paper). We now correct it: 28.5 ms from top to bottom, about 13 cm of travel at 4.5 m/s
+  (**M**, [band geometry](pipeline/band-geometry.md)). Flight D would check that number at several speeds.
