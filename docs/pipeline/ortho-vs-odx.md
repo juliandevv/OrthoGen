@@ -79,7 +79,7 @@ solved, and memory stayed under the 14 GB limit.
   focal length was held. Holding the first one's too removed the offset (4.7 to −0.3 cm).
 - **The horizontal difference and the tilt stayed.** RTK is the likely cause, not proven.
 
-Expect about 4 cm, and 7 cm at worst places, when comparing dates. The 1 cm figures above are about
+Expect about 4 cm, and up to 7 cm in 95 % of places (12 cm at most), when comparing dates. The 1 cm figures above are about
 bands within one map. Absolute position needs ground points ([flight-guide.md](../flight-guide.md)).
 
 ## By eye
